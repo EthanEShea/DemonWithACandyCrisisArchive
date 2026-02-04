@@ -356,7 +356,7 @@ public class PlayerDebugStatsGlobalManager : MonoBehaviour
         dataLocal.levelCurrentlyOnMainRun = 1;
 
         // reset current run count
-        dataLocal.currentLevelTimes = new List<float> { 0f, 0f, 0f, 0f, 0f, 0f };
+        dataLocal.currentLevelTimes = new List<float> { 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f };
 
         dataLocal.currentTimeToCompleteGame = 0;
 

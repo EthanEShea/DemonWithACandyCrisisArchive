@@ -1,98 +1,92 @@
-Shader "Custom/URP/HallwayDarknessFade"
+Shader "Hidden/DarkVolumeFullscreen"
 {
-    Properties
-    {
-        // Where the fade starts along the chosen axis (object space units)
-        _Start ("Fade Start (Object Units)", Float) = 0
-
-        // How wide the fade is (object space units). Must be > 0.
-        _Width ("Fade Width (Object Units)", Float) = 1
-
-        // 0 = no darkening, 1 = fully black at the end
-        _Strength ("Darkness Strength", Range(0,1)) = 0.75
-
-        // If 1, flips the fade direction
-        _Invert ("Invert Fade", Float) = 0
-    }
-
     SubShader
     {
-        Tags
-        {
-            "RenderPipeline"="UniversalPipeline"
-            "Queue"="Transparent"
-            "RenderType"="Transparent"
-        }
-
+        Tags { "RenderPipeline"="UniversalPipeline" }
         Pass
         {
-            Name "MultiplyFade"
-            Tags { "LightMode"="UniversalForward" }
-
-            // Multiply blend: final = src * dst
-            Blend DstColor Zero
-
+            Name "DarkVolumeFullscreen"
             ZWrite Off
-            ZTest LEqual
+            ZTest Always
             Cull Off
+            Blend Off
 
             HLSLPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
+            #pragma vertex Vert
+            #pragma fragment Frag
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
-            CBUFFER_START(UnityPerMaterial)
-                float _Start;
-                float _Width;
-                float _Strength;
-                float _Invert;
-            CBUFFER_END
+            // Source color texture (we'll blit from camera color into this pass)
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
+
+            float4x4 _VolumeWorldToLocal;  // set from C#
+            float _Strength;               // 0..1
+            float _Start;                  // local Z start
+            float _End;                    // local Z end
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
+                float2 uv : TEXCOORD0;
             };
 
             struct Varyings
             {
                 float4 positionHCS : SV_POSITION;
-                float3 positionOS  : TEXCOORD0;
+                float2 uv : TEXCOORD0;
             };
 
-            Varyings vert (Attributes IN)
+            Varyings Vert (Attributes v)
             {
-                Varyings OUT;
-                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
-                OUT.positionOS  = IN.positionOS.xyz;
-                return OUT;
+                Varyings o;
+                o.positionHCS = TransformObjectToHClip(v.positionOS.xyz);
+                o.uv = v.uv;
+                return o;
             }
 
-            half4 frag (Varyings IN) : SV_Target
-            {
-                // Fade axis: object-space Z by default (good for hallway end cards).
-                // If your quad is oriented differently, switch to IN.positionOS.x
-                float axis = IN.positionOS.z;
+            // float4 Frag (Varyings i) : SV_Target
+            // {
+            //     float2 uv = i.uv;
 
-                // Avoid divide-by-zero if width is accidentally 0
-                float w = max(_Width, 1e-5);
+            //     Scene color
+            //     float4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
 
-                // 0..1 mask across the mesh
-                float t = saturate((axis - _Start) / w);
+            //     Depth (0..1); if no depth (skybox), do nothing
+            //     float rawDepth = SampleSceneDepth(uv);
+            //     if (rawDepth >= 0.999999) return col;
 
-                // Optional invert
-                t = lerp(t, 1.0 - t, saturate(_Invert));
+            //     Reconstruct world position from depth
+            //     float3 worldPos = ComputeWorldSpacePosition(uv, rawDepth, UNITY_MATRIX_I_VP);
 
-                // Smooth the gradient a bit (nice soft fade)
-                t = t * t * (3.0 - 2.0 * t); // smoothstep(0,1,t)
+            //     Convert to volume local space
+            //     float3 lp = mul(_VolumeWorldToLocal, float4(worldPos, 1)).xyz;
 
-                // Compute multiply color:
-                // 1 = no change, lower = darker. At t=1, multiplier = 1 - Strength.
-                float darknessMul = lerp(1.0, 1.0 - _Strength, t);
+            //     Assume the volume object is a UNIT CUBE centered at origin (-0.5..0.5)
+            //     We'll check if the pixel is inside that box.
+            //     float3 a = abs(lp);
+            //     bool inside = (a.x <= 0.5) && (a.y <= 0.5) && (a.z <= 0.5);
 
-                // Multiply blending uses RGB; alpha doesn’t matter much here
-                return half4(darknessMul, darknessMul, darknessMul, 1.0);
-            }
+            //     if (!inside) return col;
+
+            //     Fade based on local Z inside the volume (fixed, not camera-based)
+            //     t=0 => no darkening, t=1 => full darkening
+            //     float denom = max(1e-5, (_End - _Start));
+            //     float t = saturate((lp.z - _Start) / denom);
+
+            //     Darken factor: 1 at start, (1-Strength) at end
+            //     float darkFactor = lerp(1.0, 1.0 - _Strength, t);
+
+            //     col.rgb *= darkFactor;
+            //     return col;
+            // }
+
+            float4 Frag (Varyings i) : SV_Target
+{
+    return float4(0,0,0,1); // force black
+}
             ENDHLSL
         }
     }

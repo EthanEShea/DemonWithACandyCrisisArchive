@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: BlackHallway
+  m_Name: HallwayDarknessFadeMat
   m_Shader: {fileID: 4800000, guid: 96f6d980f7916dd459b746dfb50609f7, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0

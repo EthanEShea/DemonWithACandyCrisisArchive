@@ -77,6 +77,7 @@ public class TimelineController : MonoBehaviour
 		director.Stop();
 		print($"{director.time}");
 		gm.playerController.playerDeathScript.Respawn();
+
 	}
 
 
@@ -99,6 +100,7 @@ public class TimelineController : MonoBehaviour
 		gm.TurnOnPlayerUI();
 		isTimelineOn = false;
 		print("Turn on ui from timeline");
+		gameObject.SetActive(false);
 	}
 
 	public void RemovePlayerControls()

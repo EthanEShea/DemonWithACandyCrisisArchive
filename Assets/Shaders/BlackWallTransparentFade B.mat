@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: BlackWallTransparentFade
-  m_Shader: {fileID: -6465566751694194690, guid: b78e4bc21def5224dbcea87f06740442,
+  m_Name: BlackWallTransparentFade B
+  m_Shader: {fileID: -6465566751694194690, guid: 3f0229d6165874e4bb81674bd33a4161,
     type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -38,12 +38,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _End: 1130.5
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Start: 0
-    - _Strength: 0.73
+    - _Start: -1
+    - _Strength: 1
     - _Width: 0
-    m_Colors: []
+    m_Colors:
+    - _BaseColor: {r: 1, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &960279527775940955
 MonoBehaviour:

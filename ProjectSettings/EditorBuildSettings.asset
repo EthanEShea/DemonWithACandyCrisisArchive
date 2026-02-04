@@ -47,4 +47,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level13 Redone Mirroed.unity
     guid: 21368d5a3b3ca274e81b071dac894edb
+  - enabled: 1
+    path: Assets/Scenes/Level-1TestLevel.unity
+    guid: 7ad24c256412cb444a91dee8e33ffeb1
   m_configObjects: {}

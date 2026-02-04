@@ -70,7 +70,7 @@ public class GameManager : MonoBehaviour
         // turn on demon girl and controls
         // turn off box girl
         platformerArea.SetActive(true);
-        typingArea.SetActive(false);
+       // typingArea.SetActive(false);
         TurnOffMouse();
     }
 
@@ -80,7 +80,7 @@ public class GameManager : MonoBehaviour
         // turn on box girl
         // turn on typing inputs
         // turn on all UI
-        typingArea.SetActive(true);
+       // typingArea.SetActive(true);
         platformerArea.SetActive(false);
 
     }

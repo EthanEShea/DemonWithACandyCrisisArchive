@@ -832,8 +832,16 @@ public class PlayerController : MonoBehaviour
     public void AddJumpForce(float multiplier = 1)
     {
         // 1 * -2 * -30
-        _verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity) * Mathf.Sqrt(multiplier);
-    }
+        if(multiplier <= 0)
+        {
+			_verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity) * -Mathf.Sqrt(-multiplier);
+		}
+        else
+        {
+			_verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity) * Mathf.Sqrt(multiplier);
+
+		}
+	}
 
     public void SetSpeedToZero()
     {

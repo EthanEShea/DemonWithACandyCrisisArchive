@@ -177,13 +177,13 @@ MonoBehaviour:
   active: 1
   lift:
     m_OverrideState: 0
-    m_Value: {x: 0.93866473, y: 0.91489136, z: 1, w: -0.2522936}
+    m_Value: {x: 1, y: 0.9572932, z: 0.9506876, w: 0.1330109}
   gamma:
     m_OverrideState: 1
     m_Value: {x: 1, y: 1, z: 1, w: 1}
   gain:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0.9862384}
+    m_Value: {x: 0.59276295, y: 0, z: 1, w: 0.9862384}
 --- !u!114 &3958051189994136804
 MonoBehaviour:
   m_ObjectHideFlags: 3
