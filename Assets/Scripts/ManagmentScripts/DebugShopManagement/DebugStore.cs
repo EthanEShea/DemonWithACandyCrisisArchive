@@ -369,7 +369,7 @@ public class DebugStore : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Equals))
         {
-            if (HTMLPlatformUtil.IsEditor())
+            if (HTMLPlatformUtil.IsEditor() || Input.GetKey(KeyCode.LeftAlt))
             {
                 IncreaseCandyAmount(100);
             }

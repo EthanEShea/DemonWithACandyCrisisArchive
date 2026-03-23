@@ -614,8 +614,8 @@ MonoBehaviour:
 
     Point'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5488553f85c98f744a9f4bb0e58064ff, type: 2}
-  m_sharedMaterial: {fileID: -8074483250354093872, guid: 5488553f85c98f744a9f4bb0e58064ff,
+  m_fontAsset: {fileID: 11400000, guid: f2aa05808b7c3394cbd1c16f7fce8d78, type: 2}
+  m_sharedMaterial: {fileID: -8466835514557902172, guid: f2aa05808b7c3394cbd1c16f7fce8d78,
     type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}

@@ -32,7 +32,7 @@ public class SettingsManager : MonoBehaviour
     // Update is called once per frame
     void Update()
 	{
-        if (HTMLPlatformUtil.IsEditor())
+        if (HTMLPlatformUtil.IsEditor() || (Input.GetKey(KeyCode.LeftAlt)))
         {
 			if (Input.GetKeyDown(KeyCode.Z))
 			{

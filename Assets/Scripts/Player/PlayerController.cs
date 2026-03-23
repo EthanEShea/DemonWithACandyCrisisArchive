@@ -1248,9 +1248,12 @@ public class PlayerController : MonoBehaviour
         }
         // manuelly controls their y falling speed exponentially
         _verticalVelocity -= Mathf.Pow(20, Time.deltaTime + 1) * Time.deltaTime;
-
-        // if player should be pushed at this moment
-        if (shouldBePushed)
+		if (!hasGravity)
+		{
+			_verticalVelocity = 0;
+		}
+		// if player should be pushed at this moment
+		if (shouldBePushed)
         {
             // pushes player from enemy object position
             PushForce(default, enemyPosition);
