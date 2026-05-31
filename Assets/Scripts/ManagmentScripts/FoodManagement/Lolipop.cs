@@ -57,7 +57,7 @@ public class Lolipop : MonoBehaviour
 
     public void PlaySoundEffect()
     {
-        FindObjectOfType<AudioManager>().PlaySoundInstantiate(soundEffect);
+        FindObjectOfType<AudioManager>().PlaySoundInstantiate(soundEffect, true);
     }
 
 }

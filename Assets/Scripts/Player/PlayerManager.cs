@@ -112,4 +112,14 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
+    public void SetCameraDistance(int value)
+    {
+        if(playerController == null)
+        {
+            return;
+        }
+        playerController.SetCameraDistance(value);
+
+	}
+
 }

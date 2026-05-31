@@ -200,4 +200,16 @@ public class GameManager : MonoBehaviour
     {
         playerController.GainCameraControl();
     }
+
+    public void TurnOffGlobalVolume()
+    {
+
+    }
+
+    public void TurnOnGlobalVolume()
+    {
+
+    }
+
+
 }

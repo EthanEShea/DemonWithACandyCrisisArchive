@@ -47,7 +47,7 @@ public class PlayerDeath : MonoBehaviour
         playerController.SetDead(true);
         
         // play death sound
-        FindObjectOfType<AudioManager>().PlaySoundInstantiate(deathSFX);
+        FindObjectOfType<AudioManager>().PlaySoundInstantiate(deathSFX, true);
         playerController.LosePlayerControl();
         StartCoroutine(RespawnDelay());
         SetFakeCamera();

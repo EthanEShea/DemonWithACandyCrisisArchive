@@ -69,7 +69,9 @@ public class PlayerDebugStatsGlobalManager : MonoBehaviour
                 isInMainRun = false,
                 currentTimeToCompleteGame = 0,
                 levelCurrentlyOnMainRun = 1,
-            };
+                amountCameraDistance = 8,
+				hasSelectedMirroredMode = false,
+			};
         }
         else
         {
@@ -86,7 +88,9 @@ public class PlayerDebugStatsGlobalManager : MonoBehaviour
                 isInMainRun = dataLocal.isInMainRun,
                 currentTimeToCompleteGame = dataLocal.currentTimeToCompleteGame,
                 levelCurrentlyOnMainRun = dataLocal.levelCurrentlyOnMainRun,
-            };
+				amountCameraDistance = dataLocal.amountCameraDistance,
+				hasSelectedMirroredMode = dataLocal.hasSelectedMirroredMode,
+			};
         }
 
         string json = JsonUtility.ToJson(dataLocalToSave, true);
@@ -195,7 +199,27 @@ public class PlayerDebugStatsGlobalManager : MonoBehaviour
         return dataLocal.amountPlayerCandy;
     }
 
-    public void DataCompletedFullRun()
+	public void DataSetCamerDistance(int distance)
+	{
+		dataLocal.amountCameraDistance = distance;
+        Save();
+	}
+	public int DataGetCameraDistance()
+	{
+		return dataLocal.amountCameraDistance;
+	}
+
+	public void DataSetMirroredState(bool state)
+	{
+		dataLocal.hasSelectedMirroredMode = state;
+		Save();
+	}
+
+    public bool DataGetMirroredState()
+    {
+        return dataLocal.hasSelectedMirroredMode;
+    }
+	public void DataCompletedFullRun()
     {
         // called by end trigger at the last level load (need to hard code a check somewhere)
         PlayerDebugStatsTimer.Instance.PauseTimer();

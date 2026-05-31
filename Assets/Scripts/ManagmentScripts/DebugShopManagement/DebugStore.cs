@@ -63,7 +63,7 @@ public class DebugStore : MonoBehaviour
   //      print($"{HTMLPlatformUtil.GetSavePath()}");
 		//print($"{gamePlaySaveData}");
 		LoadCandyData();
-
+        LoadCameraData();
         LoadButtonData();
         TriggerAllItems();
         //DebugStats debugStats = new DebugStats { candyAmount = 0 };
@@ -100,6 +100,7 @@ public class DebugStore : MonoBehaviour
             {"player_crown", TogglePlayerCrown},
             {"player_ui",TogglePlayerUI },
             {"debug_stats",ToggleDebugStats},
+            {"camera_distance",SetCameraDistance},
 
         };
 
@@ -119,6 +120,7 @@ public class DebugStore : MonoBehaviour
 			{"player_crown", false},
 			{"player_ui",false },
 			{"debug_stats",false},
+			{"camera_distance",false},
 		};
 
 
@@ -244,7 +246,13 @@ public class DebugStore : MonoBehaviour
         TriggerEventListener();
     }
 
-    public void DeleteData(Button button)
+    public void LoadCameraData()
+    {
+        SetCameraDistance(true);
+	}
+
+
+	public void DeleteData(Button button)
     {
         if (mainMenuScript)
         {
@@ -660,7 +668,7 @@ public class DebugStore : MonoBehaviour
         }
         else
         {
-            FindObjectOfType<AudioManager>().PlaySoundInstantiate(cantAffordSound);
+            FindObjectOfType<AudioManager>().PlaySoundInstantiate(cantAffordSound, true);
             print("Cant afford it");
         }
         ChangeButtonColor(itemData);
@@ -991,4 +999,8 @@ public class DebugStore : MonoBehaviour
         timerManager.ToggleDebugStats(state);
     }
 
+	public void SetCameraDistance(bool state)
+	{
+		playerManager.SetCameraDistance(PlayerDebugStatsGlobalManager.Instance.dataLocal.amountCameraDistance);
+	}
 }

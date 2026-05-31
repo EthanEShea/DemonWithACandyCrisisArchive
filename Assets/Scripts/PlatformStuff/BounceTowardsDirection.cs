@@ -37,6 +37,6 @@ public class BounceTowardsDirection : MonoBehaviour
     public void BouncePlayer(GameObject objToBounce)
     {
         objToBounce.gameObject.GetComponent<PlayerController>().BounceSet(lookDirection, bounceStength);
-        FindObjectOfType<AudioManager>().PlaySoundInstantiate(boingSFX);
+        FindObjectOfType<AudioManager>().PlaySoundInstantiate(boingSFX, true);
     }
 }

@@ -2643,12 +2643,12 @@ MonoBehaviour:
 
     Jump: Space
 
-    Dash: E
+    Dash: E/F
 
     Talk:
     E
 
-    Pause: Escape/LeftControl'
+    Pause: Escape/LControl'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f90dbabdaa4852a43830733b2c60997f, type: 2}
   m_sharedMaterial: {fileID: -1198645222057338275, guid: f90dbabdaa4852a43830733b2c60997f,

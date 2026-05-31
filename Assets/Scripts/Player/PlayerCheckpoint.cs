@@ -64,7 +64,7 @@ public class PlayerCheckpoint : MonoBehaviour
 
         currentCheckPointLocation = currentCP.transform.position;
         playerDeath.SetPlayerRespawnPoint(currentCheckPointLocation, currentCP);
-        FindObjectOfType<AudioManager>().PlaySoundInstantiate(soundHittingCheckPoint);
+        FindObjectOfType<AudioManager>().PlaySoundInstantiate(soundHittingCheckPoint, true);
         // need to get its animator and play the animation for it to sprout up
         //print($"")
     }

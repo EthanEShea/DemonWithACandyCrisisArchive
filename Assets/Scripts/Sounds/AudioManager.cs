@@ -83,8 +83,8 @@ public class AudioManager : MonoBehaviour
         return s;
     }
 
-
-    public void PlaySoundInstantiate(Sound sourceSound)
+    // this is the used function
+    public void PlaySoundInstantiate(Sound sourceSound, bool isPitched = false)
     {
         if(sourceSound == null || isSFXMuted)
         {
@@ -106,8 +106,18 @@ public class AudioManager : MonoBehaviour
         sourceSound.source.clip = sourceSound.clip;
 
         sourceSound.source.volume =  sourceSound.volumeOriginal; // currentVolume / 100.0f *
-        sourceSound.source.pitch = sourceSound.pitch;
-        sourceSound.source.loop = sourceSound.loop;
+
+        if (isPitched)
+        {
+			sourceSound.source.pitch = sourceSound.pitch + UnityEngine.Random.Range(-0.1f, 0);
+
+		}
+        else
+        {
+			sourceSound.source.pitch = sourceSound.pitch;
+
+		}
+		sourceSound.source.loop = sourceSound.loop;
         sourceSound.source.outputAudioMixerGroup = sourceSound.audioMixerGroup;
         // plays teh sound
         sourceSound.source.Play();

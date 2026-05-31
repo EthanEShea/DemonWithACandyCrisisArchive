@@ -60,7 +60,7 @@ public class SpeedBoost : MonoBehaviour
 	{
 		if (Time.unscaledTime - lastPlayTime > minDelayBetweenPlays)
 		{
-			audioManager.PlaySoundInstantiate(speedSFX);
+			audioManager.PlaySoundInstantiate(speedSFX, true);
 			lastPlayTime = Time.unscaledTime;
 		}
 	}

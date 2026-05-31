@@ -11,9 +11,10 @@ public class PlayerDebugStatsGlobal
 
     // local is one run. Should just derive from this, but should be its own class
     public bool hasBeatenGame = false, // maybe change main menu to reflect this
-        isInMainRun = true; //
+        isInMainRun = true,
+        hasSelectedMirroredMode = false; //
     public int levelCurrentlyOnMainRun = 0;
-    public int amountPlayerJumps, amountPlayerDashes, amountPlayerDies, amountPlayerCandy;
+    public int amountPlayerJumps, amountPlayerDashes, amountPlayerDies, amountPlayerCandy, amountCameraDistance;
     public float fastestTimeToCompleteGame, currentTimeToCompleteGame; // this is the whole game
     public List<float> fastestLevelTimes, currentLevelTimes; // index 1 is level 1's fastest time
 }

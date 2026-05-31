@@ -3684,9 +3684,8 @@ MonoBehaviour:
   - {fileID: 1102947911907865771}
   - {fileID: 492601701675497789}
   - {fileID: 3490810445771423227}
-  saveLocation: E:/0_Things/Unity/TypingGameWithPlayControllerItchio/Assets/save.txt
-  shopItemLocation: E:/0_Things/Unity/TypingGameWithPlayControllerItchio/Assets/shopItem.txt
-  skinLocation: E:/0_Things/Unity/TypingGameWithPlayControllerItchio/Assets/skin.txt
+  gamePlayDataName: /gamePlayData.txt
+  debugStoreDataName: /debugStoreData.txt
   playerManager: {fileID: 0}
   candyManager: {fileID: 3817038305020016882}
   timerManager: {fileID: 0}

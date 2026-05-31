@@ -47,7 +47,7 @@ public class BouncePad : MonoBehaviour
     {
         if (Time.unscaledTime - lastPlayTime > minDelayBetweenPlays)
         {
-            audioManager.PlaySoundInstantiate(boingSFX);
+            audioManager.PlaySoundInstantiate(boingSFX, true);
             lastPlayTime = Time.unscaledTime;
         }
     }

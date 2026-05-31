@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.UI;
 using UnityEngine.Windows;
+using Cinemachine;
 
 public class PlayerController : MonoBehaviour
 {
@@ -74,8 +75,11 @@ public class PlayerController : MonoBehaviour
     [Header("Cinemachine")]
     [Tooltip("The follow target set in the Cinemachine Virtual Camera that the camera will follow")]
     public GameObject CinemachineCameraTarget;
+    public CinemachineVirtualCamera virtualCamera;
+	private Cinemachine3rdPersonFollow thirdPersonFollow;
 
-    [Tooltip("How far in degrees can you move the camera up")]
+
+	[Tooltip("How far in degrees can you move the camera up")]
     public float TopClamp = 70.0f;
 
     [Tooltip("How far in degrees can you move the camera down")]
@@ -108,6 +112,9 @@ public class PlayerController : MonoBehaviour
     private int _animIDGrounded;
     private int _animIDJump;
     private int _animIDFreeFall;
+    public int _animIDFreeFallIndex = 0;
+    public int jumpAnimationAmount = 6;
+    public int jumpAnimationOn = 0;
     private int _animIDMotionSpeed;
     public float pos1; // this is for the roof check
     public bool canMove = true, canJump = true;
@@ -165,6 +172,10 @@ public class PlayerController : MonoBehaviour
 
     public bool hasSceneCameraView = false;
     public ToggleObjectInput cameraSceneView;
+
+    public int distanceFromCameraCurrent = 8, distanceFromCameraMin = 0, distanceFromCameraMax = 20;
+
+
     private bool IsCurrentDeviceMouse
     {
         get
@@ -185,7 +196,8 @@ public class PlayerController : MonoBehaviour
         {
             _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
         }
-    }
+		thirdPersonFollow = virtualCamera.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
+	}
 
     private void Start()
     {
@@ -352,7 +364,10 @@ public class PlayerController : MonoBehaviour
     private void LateUpdate()
     {
         CameraRotation();
-    }
+        // have teh camera scroll as well
+        CameraDistance();
+
+	}
 
     private void AssignAnimationIDs()
     {
@@ -360,7 +375,8 @@ public class PlayerController : MonoBehaviour
         _animIDGrounded = Animator.StringToHash("Grounded");
         _animIDJump = Animator.StringToHash("Jump");
         _animIDFreeFall = Animator.StringToHash("FreeFall");
-        _animIDMotionSpeed = Animator.StringToHash("MotionSpeed");
+		_animIDFreeFallIndex = Animator.StringToHash("JumpIndex");
+		_animIDMotionSpeed = Animator.StringToHash("MotionSpeed");
     }
 
     private void GroundedCheck()
@@ -389,8 +405,17 @@ public class PlayerController : MonoBehaviour
         if (Grounded && !lastCheckGrounded)
         {
             // print($"Ground: {Grounded}, LastGround: {lastCheckGrounded}");
-            FindObjectOfType<AudioManager>().PlaySoundInstantiate(landedSFX);
-        }
+            FindObjectOfType<AudioManager>().PlaySoundInstantiate(landedSFX, true);
+
+            // generate number for random jump animation
+            int indexPrev = jumpAnimationOn;
+			jumpAnimationOn = Random.Range(0, jumpAnimationAmount);
+            if(indexPrev == jumpAnimationOn)
+            {
+                jumpAnimationOn = (jumpAnimationOn + 1) % jumpAnimationAmount;
+
+			}
+		}
         if (!Grounded && lastCheckGrounded)
         {
             // print($"Ground: {Grounded}, LastGround: {lastCheckGrounded}");
@@ -421,7 +446,7 @@ public class PlayerController : MonoBehaviour
     {
         if (_input.jump)
         {
-            print("jump in bufferJump");
+            //print("jump in bufferJump");
             timeToHoldJumpBufferCurrent = timeToHoldJumpBufferMax;
             _input.jump = false;
         }
@@ -469,7 +494,58 @@ public class PlayerController : MonoBehaviour
             _cinemachineTargetYaw, 0.0f);
     }
 
-    private void Move()
+    private void CameraDistance()
+    {
+        // on scroll wheel make it go in/out
+        // if at min/max don't go any more
+        if(_input.scrollValue != 0)
+		{
+			//print($"in set: {_input.scrollValue}");
+
+            distanceFromCameraCurrent -= _input.scrollValue;
+
+
+            if(distanceFromCameraCurrent > distanceFromCameraMax)
+            {
+				distanceFromCameraCurrent = distanceFromCameraMax;
+
+			}
+            else if (distanceFromCameraCurrent < distanceFromCameraMin)
+			{
+				distanceFromCameraCurrent = distanceFromCameraMin;
+
+			}
+			thirdPersonFollow.CameraDistance = distanceFromCameraCurrent;
+
+            PlayerDebugStatsGlobalManager.Instance.DataSetCamerDistance(distanceFromCameraCurrent);
+			//print($"setted: {_input.scrollValue}");
+		}
+        // needs to save it, mayube only on pause?
+    }
+
+    public void SetCameraDistance(int value)
+    {
+        //print($"in set: {value}");
+        distanceFromCameraCurrent = value;
+
+
+
+		if (distanceFromCameraCurrent > distanceFromCameraMax)
+		{
+			distanceFromCameraCurrent = distanceFromCameraMax;
+
+		}
+		else if (distanceFromCameraCurrent < distanceFromCameraMin)
+		{
+			distanceFromCameraCurrent = distanceFromCameraMin;
+
+		}
+		thirdPersonFollow.CameraDistance = distanceFromCameraCurrent;
+       // print($"setted: {thirdPersonFollow.CameraDistance}");
+	}
+
+
+	private void Move()
     {
         if (!canMove)
         {
@@ -574,7 +650,7 @@ public class PlayerController : MonoBehaviour
 
         if (footStepTimerCurrent <= 0)
         {
-            FindObjectOfType<AudioManager>().PlaySoundInstantiate(moveSFX);
+            FindObjectOfType<AudioManager>().PlaySoundInstantiate(moveSFX, true);
             SetFootStepTimer();
         }
     }
@@ -596,7 +672,10 @@ public class PlayerController : MonoBehaviour
             _verticalVelocity = fallSpeedInitial;
 
             SetFootStepTimer();
-        }
+            print("set random jump animation");
+
+
+		}
 
         // jump timeout (prevents player from jumping 
         if (_jumpTimeoutDelta >= 0.0f)
@@ -669,8 +748,8 @@ public class PlayerController : MonoBehaviour
             // Jump
             if (jumpBufferIsOn)
             {
-                print("In jump buffer");
-                FindObjectOfType<AudioManager>().PlaySoundInstantiate(jumpSFX);
+                //print("In jump buffer");
+                FindObjectOfType<AudioManager>().PlaySoundInstantiate(jumpSFX, true);
                 AddJumpForce();
                 //  Debug.Log("Jump Velocity: " + _verticalVelocity);  // Should be ~7.67 m/s
                 coyoteJumpTime = 0;
@@ -706,7 +785,7 @@ public class PlayerController : MonoBehaviour
             // Jump
             if (jumpBufferIsOn)
             {
-                FindObjectOfType<AudioManager>().PlaySoundInstantiate(jumpSFX);
+                FindObjectOfType<AudioManager>().PlaySoundInstantiate(jumpSFX, true);
                 print("Coyote Jumping");
                 AddJumpForce();
                 //  Debug.Log("Jump Velocity: " + _verticalVelocity);  // Should be ~7.67 m/s
@@ -729,6 +808,8 @@ public class PlayerController : MonoBehaviour
             if (_hasAnimator)
             {
                 _animator.SetBool(_animIDFreeFall, true);
+                _animator.SetInteger(_animIDFreeFallIndex, jumpAnimationOn);
+
             }
 
         }
@@ -761,7 +842,8 @@ public class PlayerController : MonoBehaviour
             if (_hasAnimator)
             {
                 _animator.SetBool(_animIDFreeFall, true);
-            }
+				_animator.SetInteger(_animIDFreeFallIndex, jumpAnimationOn);
+			}
 
             //   _input.jump = false;
         }
@@ -894,7 +976,7 @@ public class PlayerController : MonoBehaviour
     {
         // the initial press of the dash
         _input.dash = false;
-        FindObjectOfType<AudioManager>().PlaySoundInstantiate(dashSFX);
+        FindObjectOfType<AudioManager>().PlaySoundInstantiate(dashSFX, true);
         // only happens the first time the player presses interact
 
         StartCoroutine(DashWait());

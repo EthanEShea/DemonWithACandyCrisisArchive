@@ -24,6 +24,7 @@ public class InputManager : MonoBehaviour
 	public bool cursorLocked = true;
 	public bool cursorInputForLook = true;
 	public float sensitivity;
+	public int scrollValue; // 0 = none, 1 = forward, -1 means back i assume
 
 	public GameObject jumpText, jumpHoldText;
 
@@ -138,6 +139,29 @@ then call the input in another script with _input.{veryTopVar} == true;
 	public void OnDash(InputValue value)
 	{
         dash = (value.isPressed);
+	}
+
+	public void OnScroll(InputValue value)
+	{
+
+		float scroll = value.Get<float>();
+
+		print($"Scrolled: {scroll}");
+
+
+		// scroll is in increments of 120 for some reason
+
+		if (scroll > 1 || scroll < -1)
+		{
+			scrollValue = (int)(scroll / 120.0f);
+		}
+		else
+		{
+			scrollValue = (int)scroll;
+		}
+
+
+
 	}
 
 

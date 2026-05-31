@@ -107,7 +107,7 @@ public class DialogueManager : MonoBehaviour
         TurnOffBlimp(); // remove the "hey you can go to the next line blimp"
         foreach (char letter in sentenceToType)
         {
-            FindObjectOfType<AudioManager>().PlaySoundInstantiate(talkingSFX);
+            FindObjectOfType<AudioManager>().PlaySoundInstantiate(talkingSFX, true);
             if (finishTypingOutSentence)
             {
                 FinishedTyping();

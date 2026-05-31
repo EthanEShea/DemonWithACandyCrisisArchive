@@ -25,7 +25,7 @@ public class ButtonSFXOnHover : MonoBehaviour, IPointerEnterHandler, IPointerUpH
          // buttonHoverSFX
          // print(FindObjectOfType<AudioManager>().buttonHoverSFX.nameOfSound);
 
-            audioManager.PlaySoundInstantiate(audioManager.buttonHoverSFX);
+            audioManager.PlaySoundInstantiate(audioManager.buttonHoverSFX, true);
             lastPlayTime = Time.unscaledTime;
         }
     }
@@ -54,7 +54,7 @@ public class ButtonSFXOnHover : MonoBehaviour, IPointerEnterHandler, IPointerUpH
             //  print("OnPointerEnter Triggered");
             // buttonHoverSFX
             //print(FindObjectOfType<AudioManager>().buttonHoverSFX.nameOfSound);
-            audioManager.PlaySoundInstantiate(audioManager.buttonHoverSFX);
+            audioManager.PlaySoundInstantiate(audioManager.buttonHoverSFX, true);
             lastPlayTime = Time.unscaledTime;
         }
     }
@@ -79,7 +79,7 @@ public class ButtonSFXOnHover : MonoBehaviour, IPointerEnterHandler, IPointerUpH
         {
             if (Time.unscaledTime - lastPlayTime > minDelayBetweenPlays)
             {
-                audioManager.PlaySoundInstantiate(audioManager.buttonHoverSFX);
+                audioManager.PlaySoundInstantiate(audioManager.buttonHoverSFX, true);
                 lastPlayTime = Time.unscaledTime;
             }
         }
