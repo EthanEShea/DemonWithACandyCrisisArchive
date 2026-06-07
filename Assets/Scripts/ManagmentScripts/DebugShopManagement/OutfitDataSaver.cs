@@ -1,0 +1,88 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class OutfitDataSaver : MonoBehaviour
+{
+    // is going to save/load outfits
+    // looks at achievments required for each one
+
+    // saved on scene like debug store, 
+    public List<AchievementButton> buttons;
+
+	public PlayerManager playerManager;
+	public DebugStore debugStore;
+
+    public AchievementButton currentButton; // disabled this on new one, starts off as default one
+	// Start is called before the first frame update
+	void Start()
+    {
+        SetSelfCVar();
+		debugStore = FindObjectOfType<DebugStore>();
+		playerManager = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerManager>();
+        SetStartingOutfit();
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+
+    public void SetSelfCVar()
+    {
+        for (int i = 0; i < buttons.Count; i++)
+        {
+            buttons[i].outfitSaver = this;
+        }
+
+    }
+
+    public void SetStartingOutfit()
+    {
+        // loads the data for the first time
+        // loads the button
+        SetButtonsState();
+
+	}
+
+
+    public void SetButtonsState()
+    {
+        // should be called when the player accesses the Outfit store
+        // it sets every button's availability state to be worn
+        // it calls the function on all of them 
+
+        for (int i = 0; i < buttons.Count; i++)
+        {
+            // this hsould play the function on all of them to set their states
+            // it should go through all of them cause of the whole not unlocked thing
+            buttons[i].SetStartingState(playerManager.skinNumber); 
+
+		}
+
+    }
+
+    public void SetOutfit(AchievementButton scriptObject)
+    {
+        // instad call debug store
+        debugStore.ChangePlayerSkin(scriptObject.achievementObject.skinNumber);
+        print($"{scriptObject.achievementObject.skinNumber}");
+
+        if (currentButton != null)
+        {
+			print($"Deenabled: {currentButton.achievementObject.nameOfAchievement}");
+			currentButton.SetDisabled();
+		}
+
+        currentButton = scriptObject;
+        print($"Enabled: {currentButton.achievementObject.nameOfAchievement}");
+        // calls player manager directly
+        playerManager.EnableSkin(scriptObject.achievementObject.skinNumber);
+
+        debugStore.ChangePlayerSkin(true);
+	}
+
+
+}

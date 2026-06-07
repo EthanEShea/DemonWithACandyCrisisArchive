@@ -146,7 +146,7 @@ then call the input in another script with _input.{veryTopVar} == true;
 
 		float scroll = value.Get<float>();
 
-		print($"Scrolled: {scroll}");
+		//print($"Scrolled: {scroll}");
 
 
 		// scroll is in increments of 120 for some reason

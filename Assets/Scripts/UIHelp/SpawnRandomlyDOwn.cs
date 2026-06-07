@@ -31,10 +31,10 @@ public class SpawnRandomlyDOwn : MonoBehaviour
 
     public void SetCandy()
     {
-        print("setting candy 2");
+        //print("setting candy 2");
         if (numberToSpawn > debugStore.debugStatsLocal.candyAmount)
         {
-            print("setting candy 1");
+           // print("setting candy 1");
             for (int i = candySpawned.Count - 1; i >= debugStore.debugStatsLocal.candyAmount; i--)
             {
                 Destroy(candySpawned[i]);
@@ -43,7 +43,7 @@ public class SpawnRandomlyDOwn : MonoBehaviour
         }
         else if(numberToSpawn < debugStore.debugStatsLocal.candyAmount)
         {
-            print("setting candy 3");
+           // print("setting candy 3");
             for (int i = numberToSpawn; i < debugStore.debugStatsLocal.candyAmount; i++)
             {
                 Vector3 randomPosition = GetRandomPositionInCube();
@@ -64,7 +64,7 @@ public class SpawnRandomlyDOwn : MonoBehaviour
     public void ToggleCandy(bool state)
     {
         shouldSpawnCandy = state;
-        print($"toggle candy: {state}");
+      //  print($"toggle candy: {state}");
         if (shouldSpawnCandy)
         {
             SpawnAllCandy();

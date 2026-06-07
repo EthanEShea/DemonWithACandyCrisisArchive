@@ -1294,7 +1294,7 @@ public class PlayerController : MonoBehaviour
         enemyPosition = enemy.transform.position;
         // stop the players speed again
         SetSpeedToZero();
-    }
+    } 
 
     // prevent moving
     public IEnumerator Stunned()

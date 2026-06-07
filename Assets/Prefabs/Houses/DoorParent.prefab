@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 4676092065344288647}
   - component: {fileID: 3692317739574687268}
   - component: {fileID: 557867523995327665}
-  - component: {fileID: 7970480159856078472}
+  - component: {fileID: 1094048072252325528}
   m_Layer: 6
   m_Name: WoodBase.002
   m_TagString: Untagged
@@ -116,8 +116,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7970480159856078472
-MeshCollider:
+--- !u!65 &1094048072252325528
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -134,10 +134,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1713810200217744691, guid: 7da92163d63b1f146b120ef86baf7c97, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.26488078, y: 0.20229486, z: 0.20229492}
+  m_Center: {x: 0.001145125, y: -0.000000089406974, z: 0.00000005960465}
 --- !u!1 &6533518165610130403
 GameObject:
   m_ObjectHideFlags: 0
@@ -147,7 +146,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7027297753200077334}
-  - component: {fileID: 3346702358079031286}
   m_Layer: 6
   m_Name: DoorParent
   m_TagString: Untagged
@@ -171,27 +169,6 @@ Transform:
   - {fileID: 1898409860501552242}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &3346702358079031286
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6533518165610130403}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: adb63d28bf03c0c4099f15b95d02f511, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8218657613972699855
 GameObject:
   m_ObjectHideFlags: 0
@@ -203,7 +180,7 @@ GameObject:
   - component: {fileID: 7308639880041564492}
   - component: {fileID: 532869649798856894}
   - component: {fileID: 194794440921095792}
-  - component: {fileID: 946373885836882447}
+  - component: {fileID: 373630619678499080}
   m_Layer: 6
   m_Name: Door
   m_TagString: Untagged
@@ -277,8 +254,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &946373885836882447
-MeshCollider:
+--- !u!65 &373630619678499080
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -295,7 +272,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2619086233303812490, guid: 7da92163d63b1f146b120ef86baf7c97, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.07037119, y: 1.9566612, z: 2.1536865}
+  m_Center: {x: 0.035185594, y: 0.9783299, z: -0.11602583}

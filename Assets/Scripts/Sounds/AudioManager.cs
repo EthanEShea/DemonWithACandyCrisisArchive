@@ -612,7 +612,7 @@ public class AudioManager : MonoBehaviour
 
         audioDataLocal = JsonUtility.FromJson<AudioSaveData>(saveString);
 
-         print(audioDataLocal.isMusicMuted);
+         //print(audioDataLocal.isMusicMuted);
 
         settingScript.audioManager = instance;
         SetVolumeData();
@@ -650,7 +650,7 @@ public class AudioManager : MonoBehaviour
 
     public void SetVolumeData()
     {
-          print("Set volume datat");
+          //print("Set volume datat");
         // print(audioDataLocal.musicVolume);
        
         if (audioDataLocal.isMusicMuted)
@@ -662,7 +662,7 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            print("is not muted");
+           // print("is not muted");
             SetVolumeMusic(audioDataLocal.musicVolume);
 
         }
@@ -723,7 +723,7 @@ public class AudioManager : MonoBehaviour
 
     public void SetControllerSensitivity(float amountToChange)
     {
-        print($"set snesitity: {amountToChange}");
+       // print($"set snesitity: {amountToChange}");
         audioDataLocal.controllerSensitivity = amountToChange;
         SaveData();
         LoadControllerSensitivity();
@@ -798,7 +798,7 @@ public class AudioManager : MonoBehaviour
 
         if(settingScript.spawnRandomMainMenuCandy != null)
         {
-            print($"not null, should stop :{state}");
+            //print($"not null, should stop :{state}");
             settingScript.spawnRandomMainMenuCandy.ToggleCandy(!state);
         }
 

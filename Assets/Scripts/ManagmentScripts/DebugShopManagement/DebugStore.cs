@@ -83,7 +83,7 @@ public class DebugStore : MonoBehaviour
 
     public void PopulateDictionary()
     {
-        print("Populated dictionary");
+       // print("Populated dictionary");
         functionDictionary = new Dictionary<string, Action<bool>>()
         {
             {"trail_runner", TrailRunner},
@@ -288,6 +288,7 @@ public class DebugStore : MonoBehaviour
                 print("Deleted ShopItemData from PlayerPrefs");
             }
 
+
             PlayerPrefs.Save();
         }
         else
@@ -306,6 +307,8 @@ public class DebugStore : MonoBehaviour
                 print("Deleted save shop item location");
             }
         }
+
+        AchievementSaver.instance.DeleteData();
 
         FindObjectOfType<AudioManager>().PlaySoundInstantiate(dataDeletionSound);
         PlayerDebugStatsGlobalManager.Instance.DeleteSave();
@@ -914,38 +917,53 @@ public class DebugStore : MonoBehaviour
 
     public void ChangePlayerSkin(bool state)
     {
+        // this will now be hard coded based on the buttons
+        // buttons will send the int
+
+        // this function will just call the change to the skin on load
+
      //   print(playerManager.skinNumber);
-        if (state)
-        {
-            // if on default then change to something else
-            if (debugStatsLocal.skinNumber == 0)
-            {
-                debugStatsLocal.skinNumber = UnityEngine.Random.Range(1, playerManager.skinObjects.Count);
+        //if (state)
+        //{
+        //    // if on default then change to something else
+        //    if (debugStatsLocal.skinNumber == 0)
+        //    {
+        //        debugStatsLocal.skinNumber = UnityEngine.Random.Range(1, playerManager.skinObjects.Count);
            
-            }
-         //   print(debugStatsLocal.skinNumber);
-            playerManager.EnableSkin(debugStatsLocal.skinNumber);
-          //  print(debugStatsLocal.skinNumber);
-          //  print(playerManager.skinNumber);
-        }
-        else
-        {
-            debugStatsLocal.skinNumber += 1;
+        //    }
+        // //   print(debugStatsLocal.skinNumber);
+        //    playerManager.EnableSkin(debugStatsLocal.skinNumber);
+        //  //  print(debugStatsLocal.skinNumber);
+        //  //  print(playerManager.skinNumber);
+        //}
+        //else
+        //{
+        //    debugStatsLocal.skinNumber += 1;
 
-            if(debugStatsLocal.skinNumber >= playerManager.skinObjects.Count)
-            {
+        //    if(debugStatsLocal.skinNumber >= playerManager.skinObjects.Count)
+        //    {
 
-                debugStatsLocal.skinNumber = 1;
-            }
-            // set to default skin
-            playerManager.EnableSkin(0);
+        //        debugStatsLocal.skinNumber = 1;
+        //    }
+        //    // set to default skin
+        //    playerManager.EnableSkin(0);
 
 
-        }
+        //}
        // print(playerManager.skinNumber);
-        SaveCandyData(); // saves skin number 
+       // shouldn't do anything other than that
+
+        SaveCandyData(); // saves skin number and loads it
       //  print(playerManager.skinNumber);
     }
+
+    public void ChangePlayerSkin(int num)
+    {
+        // called by outfit data saver
+        debugStatsLocal.skinNumber = num;
+        // this hsould save and load
+		SaveCandyData();
+	}
 
     public void ToggleLevelTimer(bool state)
     {

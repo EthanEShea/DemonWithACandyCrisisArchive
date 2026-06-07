@@ -101,7 +101,7 @@ PrefabInstance:
     - target: {fileID: 7985323686521105451, guid: 1de4843ee835a6e4c924993aa37e8a09,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 117
+      value: 132
       objectReference: {fileID: 0}
     - target: {fileID: 7985323686521105451, guid: 1de4843ee835a6e4c924993aa37e8a09,
         type: 3}
@@ -2025,7 +2025,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4582698473171370733, guid: 1de4843ee835a6e4c924993aa37e8a09,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4418602916712443772}
+      addedObject: {fileID: 2362656691014838258}
   m_SourcePrefab: {fileID: 100100000, guid: 1de4843ee835a6e4c924993aa37e8a09, type: 3}
 --- !u!1 &8570780648169969768 stripped
 GameObject:
@@ -2033,7 +2033,7 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 5289623369319996037}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &4418602916712443772
+--- !u!64 &2362656691014838258
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

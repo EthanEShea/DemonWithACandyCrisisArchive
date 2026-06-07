@@ -36,7 +36,7 @@ public class Settings : MonoBehaviour
         }
         else
         {
-            print($"Music not muted: {audioManager.isMusicMuted}");
+            //print($"Music not muted: {audioManager.isMusicMuted}");
             UnMuteMusic();
         }
         if (audioManager.audioDataLocal.isSFXMuted)
