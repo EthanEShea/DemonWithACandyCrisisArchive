@@ -30,7 +30,7 @@ public class Settings : MonoBehaviour
 
         if (audioManager.audioDataLocal.isMusicMuted)
         {
-            print("Music muted");
+            //print("Music muted");
             MuteMusic();
             audioManager.CallDelayFrameMusic();
         }
@@ -41,7 +41,7 @@ public class Settings : MonoBehaviour
         }
         if (audioManager.audioDataLocal.isSFXMuted)
         {
-            print("Music muted");
+            //print("Music muted");
             MuteSFX();
             audioManager.CallDelayFrameSFX();
         }

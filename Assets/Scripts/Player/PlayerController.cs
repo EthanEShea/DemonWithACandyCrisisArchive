@@ -109,10 +109,11 @@ public class PlayerController : MonoBehaviour
 
     // animation IDs
     private int _animIDSpeed;
-    private int _animIDGrounded;
-    private int _animIDJump;
-    private int _animIDFreeFall;
-    public int _animIDFreeFallIndex = 0;
+	public int _animIDGrounded;
+    public int _animIDJump;
+	public int _animIDFreeFall;
+	public int _animIDCanFall;
+	public int _animIDFreeFallIndex = 0;
     public int jumpAnimationAmount = 6;
     public int jumpAnimationOn = 0;
     private int _animIDMotionSpeed;
@@ -203,7 +204,7 @@ public class PlayerController : MonoBehaviour
     {
         _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
 
-        _hasAnimator = TryGetComponent(out _animator);
+        //_hasAnimator = TryGetComponent(out _animator);
         _controller = GetComponent<CharacterController>();
         _input = GetComponent<InputManager>();
 #if ENABLE_INPUT_SYSTEM && STARTER_ASSETS_PACKAGES_CHECKED
@@ -239,7 +240,9 @@ public class PlayerController : MonoBehaviour
 
         spawnPosition = transform.position;
         spawnRotation = transform.rotation;
-    }
+        CallStopPlayerFreeFall();
+
+	}
     public IEnumerator DelayLoli()
     {
         //lolipopCanvas.gameObject.SetActive(false);
@@ -265,12 +268,17 @@ public class PlayerController : MonoBehaviour
     public void GainPlayerControl()
     {
         print("gain control");
-        SetPlayerControl(true);
+		_animator.SetBool(_animIDJump, false);
+		_animator.SetBool(_animIDFreeFall, false);
+		SetPlayerControl(true);
+
         _playerInput.actions["Move"].Enable();
         _playerInput.actions["Jump"].Enable();
         _playerInput.actions["JumpHold"].Enable();
-        //lolipopCanvas.gameObject.SetActive(true);
-    }
+		_animator.SetBool(_animIDJump, false);
+		_animator.SetBool(_animIDFreeFall, false);
+		//lolipopCanvas.gameObject.SetActive(true);
+	}
 
     public void LosePlayerControl()
     {
@@ -373,6 +381,7 @@ public class PlayerController : MonoBehaviour
     {
         _animIDSpeed = Animator.StringToHash("Speed");
         _animIDGrounded = Animator.StringToHash("Grounded");
+		_animIDCanFall = Animator.StringToHash("CanFall");
         _animIDJump = Animator.StringToHash("Jump");
         _animIDFreeFall = Animator.StringToHash("FreeFall");
 		_animIDFreeFallIndex = Animator.StringToHash("JumpIndex");
@@ -808,7 +817,7 @@ public class PlayerController : MonoBehaviour
             if (_hasAnimator)
             {
                 _animator.SetBool(_animIDFreeFall, true);
-                _animator.SetInteger(_animIDFreeFallIndex, jumpAnimationOn);
+                //_animator.SetInteger(_animIDFreeFallIndex, jumpAnimationOn);
 
             }
 
@@ -842,7 +851,7 @@ public class PlayerController : MonoBehaviour
             if (_hasAnimator)
             {
                 _animator.SetBool(_animIDFreeFall, true);
-				_animator.SetInteger(_animIDFreeFallIndex, jumpAnimationOn);
+				//_animator.SetInteger(_animIDFreeFallIndex, jumpAnimationOn);
 			}
 
             //   _input.jump = false;
@@ -1386,4 +1395,21 @@ public class PlayerController : MonoBehaviour
     {
         hasGravity = true;
 	}
+
+    public void CallStopPlayerFreeFall()
+    {
+        StartCoroutine(DelayPlayerFreeFall());
+    }
+
+	public IEnumerator DelayPlayerFreeFall()
+	{
+        // prevents player from jumping for a bit
+        _animator.SetBool(_animIDCanFall, false);
+        print("stopped freefalse");
+        yield return new WaitForSeconds(0.2f);
+		_animator.SetBool(_animIDCanFall, true);
+        print("Start freefal");
+	}
+
+
 }

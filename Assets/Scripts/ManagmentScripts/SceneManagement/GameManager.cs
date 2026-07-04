@@ -126,21 +126,21 @@ public class GameManager : MonoBehaviour
 
 	public void TurnOnPlayerUI()
 	{
-        print("Turning on player UI Attempt");
+       // print("Turning on player UI Attempt");
         if (DebugStore.debugStore.GetShopItemDataLowLevelStatus("player_ui")){
-            print("failed to turn on because player ui is off");
+           // print("failed to turn on because player ui is off");
             return;
         }
 		if (DebugStore.debugStore.GetShopItemDataLowLevelStatus("Player UI"))
 		{
-			print("failed to turn on because player ui is asdaoff");
+			//print("failed to turn on because player ui is asdaoff");
 			return;
 		}
-		print(DebugStore.debugStore.GetShopItemDataLowLevelStatus("player_ui"));
+		//print(DebugStore.debugStore.GetShopItemDataLowLevelStatus("player_ui"));
 		playerController.playerCanvasAnimator.ResetTrigger("Off");
 		playerController.playerCanvasAnimator.SetTrigger("On");
         playerController.lolipopCanvas.transform.parent.gameObject.SetActive(true);
-        print("on");
+       // print("on");
 	}
 
 	public void GivePlayerControls()

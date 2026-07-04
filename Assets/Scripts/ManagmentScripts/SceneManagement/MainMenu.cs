@@ -10,13 +10,13 @@ public class MainMenu : MonoBehaviour
     public LevelTransitionManager levelTransition;
     public PlayerDebugStatsGlobalManager playerStatManager;
 
-    public GameObject confirmationPopup, levelSelectObject, controlsObject;
+    public GameObject confirmationPopup, levelSelectObject, controlsObject, outfitSelectorObject;
     public CanvasGroup mainMenuCG, pauseMenuCG;
 
     public SettingsManager settingManagerScript;
     public Settings settingsScript;
     public DebugStore debugStoreScript;
-    public bool isInOptions, isInDebugStore, isInLevelSelect, isInControls;
+    public bool isInOptions, isInDebugStore, isInLevelSelect, isInControls, isInOutfitSelector;
 
     public InputManager _input;
     public ConfirmationPopUP areYouSureScript;
@@ -26,7 +26,7 @@ public class MainMenu : MonoBehaviour
 
     public Sound summonSound, deSummonSound;
 
-    public Button levelSelectDefaultButton, mainMenuDefaultButton, controlsDefaultButton;
+    public Button levelSelectDefaultButton, mainMenuDefaultButton, controlsDefaultButton, outfitselectorDefaultButton;
 
     public List<GameObject> playerUI;
 
@@ -222,6 +222,11 @@ public class MainMenu : MonoBehaviour
             {
                 TurnOffControls();
             }
+            else if (isInOutfitSelector)
+            {
+                TurnOffOutfitSelector();
+
+			}
 
         }
     }
@@ -278,7 +283,36 @@ public class MainMenu : MonoBehaviour
 
     }
 
-    public bool DestroyAreYouSure()
+	public void TurnOffOutfitSelector()
+	{
+		mainMenuCG.interactable = true;
+
+		isInOutfitSelector = false;
+		outfitSelectorObject.gameObject.SetActive(false);
+		FindObjectOfType<AudioManager>().PlaySoundInstantiate(deSummonSound);
+
+		ReselectDefaultButton.instance.GoBackToPreviousButton();
+	}
+
+	public void TurnOnOutfitSelector(Button button)
+	{
+
+		mainMenuCG.interactable = false;
+		print("main menu not interactable");
+		isInOutfitSelector = true;
+		outfitSelectorObject.gameObject.SetActive(true);
+		// reselectButtonScript.SelectRandomButton();
+		FindObjectOfType<AudioManager>().PlaySoundInstantiate(summonSound);
+
+		ReselectDefaultButton.instance.SetPreviousButton(button);
+		ReselectDefaultButton.instance.SetButton(outfitselectorDefaultButton);
+
+	}
+
+
+
+
+	public bool DestroyAreYouSure()
     {
         if (areYouSureScript != null)
         {

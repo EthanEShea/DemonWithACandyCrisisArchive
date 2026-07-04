@@ -12,6 +12,7 @@ public class PlayerManager : MonoBehaviour
     public bool isInMainMenu = false;
     // this is now being used to alter the player's stats i guess
     public PlayerController playerController;
+    public Animator playerAnimator;
     public GameObject trialRunner; // players line runner trail
 
     public GameObject skinCurrent, crownObject;
@@ -20,6 +21,9 @@ public class PlayerManager : MonoBehaviour
     public float playerSprintSpeedBoost, playerWalkSpeedBoost;
 
     public int skinNumber = 0;
+
+    public Animator demonGirlAnimator, humanManAnimator;
+
     public void Awake()
     {
         if (isInMainMenu)
@@ -27,7 +31,10 @@ public class PlayerManager : MonoBehaviour
             return;
         }
         playerController = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
-    }
+        playerAnimator = playerController._animator;
+        print(playerAnimator.name);
+
+	}
     public void EnableTrailRunner(bool state)
     {
         trialRunner.SetActive(state);
@@ -91,6 +98,7 @@ public class PlayerManager : MonoBehaviour
     public void EnableSkin(int skinToGoTo)
     {
         // remove the old skin
+       // print($"skin set: {skinToGoTo}");
         skinObjects[skinNumber].SetActive(false);
 
         // assign number
@@ -98,7 +106,33 @@ public class PlayerManager : MonoBehaviour
 
         // set another one active
         skinObjects[skinNumber].SetActive(true);
-    }
+
+        // demon girl is 1_, human man is 2_
+        // could do a modulo thing
+        if(skinToGoTo == 10)
+        {
+            SetAnimator(humanManAnimator);
+
+		}
+        else
+        {
+            SetAnimator(demonGirlAnimator);
+        }
+		//print($"skin set: {skinNumber}");
+		// need to code in the changing of animators
+	}
+
+    public void SetAnimator(Animator animator)
+    {
+		playerAnimator = animator;
+
+        if(playerController != null)
+        {
+			playerController._animator = playerAnimator;
+		}
+
+	}
+
 
     public void EnableCrown(bool state)
     {

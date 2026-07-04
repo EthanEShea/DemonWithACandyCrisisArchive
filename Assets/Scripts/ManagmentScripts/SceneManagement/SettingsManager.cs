@@ -5,19 +5,19 @@ using UnityEngine.UI;
 
 public class SettingsManager : MonoBehaviour
 {
-    public GameObject pauseMenu, controlsObject, candyNumberObject;
+    public GameObject pauseMenu, controlsObject, candyNumberObject, outfitObject;
     public CanvasGroup pauseMenuCanvasGroup;
     public GameManager gm; 
     public InputManager _input;
     public Settings settingsScript;
     public DebugStore debugStoreScript;
     public ConfirmationPopUpManager popUpManager;
-    public bool isPaused = false, isInControls;
+    public bool isPaused = false, isInControls, isInOutfitSelect;
 
     public MainMenu mainMenuScript;
     public Sound summonSound, deSummonSound;
 
-    public Button pauseMenuDefaultButton, controlsDefaultButton;
+    public Button pauseMenuDefaultButton, controlsDefaultButton, outfitSelectorDefaultButton;
     public bool unPaused, allowedToPause = false;
     // Start is called before the first frame update
     void Start()
@@ -87,6 +87,10 @@ public class SettingsManager : MonoBehaviour
             else if (isInControls)
             {
                 TurnOffControls();
+            }
+            else if (isInOutfitSelect)
+            {
+                TurnOffOutfitSelector();
             }
             // else remove the pause menu
             else
@@ -189,6 +193,31 @@ public class SettingsManager : MonoBehaviour
         pauseMenuCanvasGroup.interactable = false;
         ReselectDefaultButton.instance.SetPreviousButton(button);
         ReselectDefaultButton.instance.SetButton(controlsDefaultButton);
+
+    }
+    public void TurnOffOutfitSelector()
+    {
+		//mainMenuCG.interactable = true;
+
+		isInOutfitSelect = false;
+		outfitObject.gameObject.SetActive(false);
+        FindObjectOfType<AudioManager>().PlaySoundInstantiate(deSummonSound);
+        pauseMenuCanvasGroup.interactable = true;
+        ReselectDefaultButton.instance.GoBackToPreviousButton();
+    }
+
+    public void TurnOnOutfitSelector(Button button)
+    {
+
+       // mainMenuCG.interactable = false;
+        print("main menu not interactable");
+        isInOutfitSelect = true;
+		outfitObject.gameObject.SetActive(true);
+        // reselectButtonScript.SelectRandomButton();
+        FindObjectOfType<AudioManager>().PlaySoundInstantiate(summonSound);
+        pauseMenuCanvasGroup.interactable = false;
+        ReselectDefaultButton.instance.SetPreviousButton(button);
+        ReselectDefaultButton.instance.SetButton(outfitSelectorDefaultButton);
 
     }
 

@@ -190,11 +190,14 @@ public class DebugStore : MonoBehaviour
 
         if (debugStatsLocal == null)
         {
+            print("reseeting skin number to 0");
             debugStatsToSave = new DebugStats { candyAmount = 0, skinNumber = 0 };
         }
         else
         {
-           // print(playerManager.skinNumber);
+             //print(playerManager.skinNumber);
+          //  print(debugStatsLocal);
+            //print(playerManager);
             debugStatsToSave = new DebugStats
             {
                 candyAmount = debugStatsLocal.candyAmount,
@@ -219,6 +222,7 @@ public class DebugStore : MonoBehaviour
     {
         string saveString = "";
 
+       // print("loading candy data");
         if (HTMLPlatformUtil.IsWebGLBuild())
         {
             if (!PlayerPrefs.HasKey("CandyData"))
@@ -241,8 +245,8 @@ public class DebugStore : MonoBehaviour
         }
 
         debugStatsLocal = JsonUtility.FromJson<DebugStats>(saveString);
-        //print(debugStatsLocal.skinNumber);
-        //print(playerManager.skinNumber);
+       // print(debugStatsLocal.skinNumber);
+       // print(playerManager.skinNumber);
         TriggerEventListener();
     }
 

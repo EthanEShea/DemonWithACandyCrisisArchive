@@ -23354,12 +23354,6 @@ Mesh:
     offset: 0
     size: 0
     path: 
---- !u!95 &727663324 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 7413910784470913860, guid: 5c99790009516cd479140b56fb5e77a1,
-    type: 3}
-  m_PrefabInstance: {fileID: 1169800172}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &736968270
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56109,6 +56103,12 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1496607297}
   m_SourcePrefab: {fileID: 100100000, guid: 5c99790009516cd479140b56fb5e77a1, type: 3}
+--- !u!95 &1169800173 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6279550019724276191, guid: 5c99790009516cd479140b56fb5e77a1,
+    type: 3}
+  m_PrefabInstance: {fileID: 1169800172}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1185326028 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1801890113315709833, guid: 1fed2697f6723a84c8ddcfc499daaf01,
@@ -94794,9 +94794,9 @@ PlayableDirector:
   m_InitialTime: 0
   m_SceneBindings:
   - key: {fileID: 1038155986779627548, guid: d9dd67769d431e64991f019bc66242a5, type: 2}
-    value: {fileID: 727663324}
+    value: {fileID: 0}
   - key: {fileID: -135091067865228463, guid: d9dd67769d431e64991f019bc66242a5, type: 2}
-    value: {fileID: 727663324}
+    value: {fileID: 1169800173}
   - key: {fileID: -8157205855233975974, guid: d9dd67769d431e64991f019bc66242a5, type: 2}
     value: {fileID: 1469385840}
   - key: {fileID: -8251116670117536428, guid: d9dd67769d431e64991f019bc66242a5, type: 2}
@@ -94835,6 +94835,7 @@ MonoBehaviour:
   isBeginningAnimation: 1
   isTimelineOn: 0
   canSkip: 0
+  playerManager: {fileID: 0}
 --- !u!43 &2121051459
 Mesh:
   m_ObjectHideFlags: 0

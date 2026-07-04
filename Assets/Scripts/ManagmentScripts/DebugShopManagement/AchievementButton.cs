@@ -54,6 +54,7 @@ public class AchievementButton : MonoBehaviour
         // its currently active
         if(achievementObject.skinNumber == outfitOn)
         {
+            print($"starting skin num: {outfitOn}");
             SetEnabled();
 		}
         else if (GetAchievementStatus())

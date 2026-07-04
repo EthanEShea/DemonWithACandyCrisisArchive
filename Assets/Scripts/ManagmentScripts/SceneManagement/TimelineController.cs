@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Timeline;
 
 public class TimelineController : MonoBehaviour
 {
@@ -9,9 +10,13 @@ public class TimelineController : MonoBehaviour
 	public GameManager gm;
 	public bool isBeginningAnimation = true; // if this is an animation for the start of a level
 	public bool isTimelineOn = false, canSkip = false;
+
+	public PlayerManager playerManager;
 	public void Awake()
 	{
 		gm = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
+		playerManager = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerManager>();
+
 		print("in start of timeline script");
 		if (isBeginningAnimation)
 		{
@@ -24,6 +29,11 @@ public class TimelineController : MonoBehaviour
 			director.stopped += GoToNextLevel;
 		}
 		StartCoroutine(DelayFrameSkip());
+	}
+
+	private void Start()
+	{
+		SetNullAnimators();
 	}
 
 	private void Update()
@@ -72,11 +82,13 @@ public class TimelineController : MonoBehaviour
 
 	public void SkipToEnd()
 	{
+		gm.playerController.CallStopPlayerFreeFall();
 		director.time = director.duration;
 		director.Evaluate();
 		director.Stop();
 		print($"{director.time}");
 		gm.playerController.playerDeathScript.Respawn();
+
 
 	}
 
@@ -93,14 +105,23 @@ public class TimelineController : MonoBehaviour
 	}
 
 
+
+
+
 	public void GivePlayerControl(PlayableDirector d = null)
 	{
+		gm.playerController.CallStopPlayerFreeFall();
 		gm.GivePlayerControls();
+		gm.playerController._animator.SetBool(gm.playerController._animIDFreeFall, false);
+
 		// this should also fade in the ui
 		gm.TurnOnPlayerUI();
 		isTimelineOn = false;
 		print("Turn on ui from timeline");
+
+
 		gameObject.SetActive(false);
+
 	}
 
 	public void RemovePlayerControls()
@@ -116,6 +137,49 @@ public class TimelineController : MonoBehaviour
 
 	}
 
+
+	public void SetNullAnimators()
+	{
+		if (director == null)
+			director = GetComponent<PlayableDirector>();
+
+		if (director == null || director.playableAsset == null)
+		{
+			Debug.LogWarning("No PlayableDirector or Timeline asset found.");
+			return;
+		}
+
+		Animator activeAnimator = playerManager.playerAnimator;
+
+		if (activeAnimator == null)
+		{
+			Debug.LogWarning("No active player Animator found.");
+			return;
+		}
+
+		TimelineAsset timeline = director.playableAsset as TimelineAsset;
+
+		if (timeline == null)
+		{
+			Debug.LogWarning("PlayableDirector asset is not a TimelineAsset.");
+			return;
+		}
+
+		foreach (TrackAsset track in timeline.GetOutputTracks())
+		{
+			if (track is not AnimationTrack)
+				continue;
+
+			Object currentBinding = director.GetGenericBinding(track);
+
+			if (currentBinding != null)
+				continue;
+
+			director.SetGenericBinding(track, activeAnimator);
+		}
+
+		director.RebuildGraph();
+	}
 
 	// on mouse 1 end the animation by calling the function
 	// when the animation ends give the player their controls

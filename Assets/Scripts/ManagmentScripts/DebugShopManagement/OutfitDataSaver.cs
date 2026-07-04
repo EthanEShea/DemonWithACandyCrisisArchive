@@ -28,7 +28,7 @@ public class OutfitDataSaver : MonoBehaviour
     void Update()
     {
 
-    }
+    } // 451
 
     public void SetSelfCVar()
     {
@@ -58,7 +58,8 @@ public class OutfitDataSaver : MonoBehaviour
         {
             // this hsould play the function on all of them to set their states
             // it should go through all of them cause of the whole not unlocked thing
-            buttons[i].SetStartingState(playerManager.skinNumber); 
+           // print($"{debugStore.debugStatsLocal.skinNumber}");
+            buttons[i].SetStartingState(debugStore.debugStatsLocal.skinNumber); 
 
 		}
 
@@ -68,16 +69,16 @@ public class OutfitDataSaver : MonoBehaviour
     {
         // instad call debug store
         debugStore.ChangePlayerSkin(scriptObject.achievementObject.skinNumber);
-        print($"{scriptObject.achievementObject.skinNumber}");
+       //print($"{scriptObject.achievementObject.skinNumber}");
 
         if (currentButton != null)
         {
-			print($"Deenabled: {currentButton.achievementObject.nameOfAchievement}");
+			//print($"Deenabled: {currentButton.achievementObject.nameOfAchievement}");
 			currentButton.SetDisabled();
 		}
 
         currentButton = scriptObject;
-        print($"Enabled: {currentButton.achievementObject.nameOfAchievement}");
+        //print($"Enabled: {currentButton.achievementObject.nameOfAchievement}");
         // calls player manager directly
         playerManager.EnableSkin(scriptObject.achievementObject.skinNumber);
 
