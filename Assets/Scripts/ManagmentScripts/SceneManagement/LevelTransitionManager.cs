@@ -173,9 +173,17 @@ public class LevelTransitionManager : MonoBehaviour
 
         audioManager.gm.playerController.HasWonLevel();
 
-        // called by the level transition
-        // return to main menu if its not in the main run
-        if (PlayerDebugStatsGlobalManager.Instance.dataLocal.isInMainRun)
+        if(audioManager.gm.fm.candyToCollectTotal == 0){
+            AchievementSaver.instance.GetAchievement(4);
+        }
+		if (audioManager.gm.fm.candyToCollectTotal >= 5)
+		{
+			AchievementSaver.instance.GetAchievement(3);
+		}
+
+		// called by the level transition
+		// return to main menu if its not in the main run
+		if (PlayerDebugStatsGlobalManager.Instance.dataLocal.isInMainRun)
         {
             PlayerDebugStatsGlobalManager.Instance.DataCompletedLevelSelectLevelFromMainRunCaller();
             // this should try to set the best time in the level select

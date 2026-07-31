@@ -15,6 +15,8 @@ public class FoodManager : MonoBehaviour
     public GameManager gm;
     public DebugStore debugStore;
 	public Sound soundEffect;
+
+    public int achievementNum = 1;
 	// Start is called before the first frame update
 	void Awake()
     {
@@ -44,7 +46,8 @@ public class FoodManager : MonoBehaviour
         {
             FinishCollecting();
         }
-        debugStore.OnCandyCollected();
+		//AchievementSaver.instance.GetAchievement(1);
+		debugStore.OnCandyCollected();
 		FindObjectOfType<AudioManager>().PlaySoundInstantiate(soundEffect);
 	}
 

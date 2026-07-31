@@ -10,12 +10,13 @@ public class MainMenu : MonoBehaviour
     public LevelTransitionManager levelTransition;
     public PlayerDebugStatsGlobalManager playerStatManager;
 
-    public GameObject confirmationPopup, levelSelectObject, controlsObject, outfitSelectorObject;
-    public CanvasGroup mainMenuCG, pauseMenuCG;
+    public GameObject confirmationPopup, debugStoreObject, levelSelectObject, controlsObject, outfitSelectorObject;
+    public CanvasGroup mainMenuCG, pauseMenuCG, outfitCG, controlsCG, levelSelectCG;
 
     public SettingsManager settingManagerScript;
     public Settings settingsScript;
     public DebugStore debugStoreScript;
+    public OutfitDataSaver outfitScript;
     public bool isInOptions, isInDebugStore, isInLevelSelect, isInControls, isInOutfitSelector;
 
     public InputManager _input;
@@ -26,9 +27,11 @@ public class MainMenu : MonoBehaviour
 
     public Sound summonSound, deSummonSound;
 
-    public Button levelSelectDefaultButton, mainMenuDefaultButton, controlsDefaultButton, outfitselectorDefaultButton;
+    public Button levelSelectDefaultButton, mainMenuDefaultButton, controlsDefaultButton, outfitSelectorDefaultButton;
 
     public List<GameObject> playerUI;
+
+    public Animator levelSelectAnimator, outfitSelectorAnimator, controlsAnimator;
 
     private void Awake()
     {
@@ -233,19 +236,23 @@ public class MainMenu : MonoBehaviour
 
    public void TurnOffLevelSelect()
     {
-        mainMenuCG.interactable = true;
+		levelSelectAnimator.SetTrigger("Move");
+		levelSelectCG.interactable = false;
+		mainMenuCG.interactable = true;
         
         isInLevelSelect = false;
-        levelSelectObject.gameObject.SetActive(false);
-        FindObjectOfType<AudioManager>().PlaySoundInstantiate(deSummonSound);
+
+		TurnOffObject(levelSelectObject);
+		FindObjectOfType<AudioManager>().PlaySoundInstantiate(deSummonSound);
 
         ReselectDefaultButton.instance.GoBackToPreviousButton();
     }
 
     public void TurnOnLevelSelect(Button button)
     {
-
-        mainMenuCG.interactable = false;
+        levelSelectAnimator.SetTrigger("Move");
+        levelSelectCG.interactable = true;
+		mainMenuCG.interactable = false;
         print("main menu not interactable");
         isInLevelSelect = true;
         levelSelectObject.gameObject.SetActive(true);
@@ -258,20 +265,25 @@ public class MainMenu : MonoBehaviour
     }   
     
     public void TurnOffControls()
-    {
-        mainMenuCG.interactable = true;
+	{
+		controlsAnimator.SetTrigger("Move");
 
+		mainMenuCG.interactable = true;
+        controlsCG.interactable = false;
         isInControls = false;
-        controlsObject.gameObject.SetActive(false);
-        FindObjectOfType<AudioManager>().PlaySoundInstantiate(deSummonSound);
+
+		TurnOffObject(controlsObject);
+		FindObjectOfType<AudioManager>().PlaySoundInstantiate(deSummonSound);
 
         ReselectDefaultButton.instance.GoBackToPreviousButton();
     }
 
     public void TurnOnControls(Button button)
-    {
+	{
+		controlsAnimator.SetTrigger("Move");
 
-        mainMenuCG.interactable = false;
+        controlsCG.interactable = true;
+		mainMenuCG.interactable = false;
         print("main menu not interactable");
         isInControls = true;
         controlsObject.gameObject.SetActive(true);
@@ -285,27 +297,34 @@ public class MainMenu : MonoBehaviour
 
 	public void TurnOffOutfitSelector()
 	{
+        outfitSelectorAnimator.SetTrigger("Move");
 		mainMenuCG.interactable = true;
-
+        outfitCG.interactable = false;
 		isInOutfitSelector = false;
-		outfitSelectorObject.gameObject.SetActive(false);
+		TurnOffObject(outfitSelectorObject);
 		FindObjectOfType<AudioManager>().PlaySoundInstantiate(deSummonSound);
+
+
+        // this is to prevent locked outfits from staying on
+        outfitScript.SetPreviousOutfit();
 
 		ReselectDefaultButton.instance.GoBackToPreviousButton();
 	}
 
 	public void TurnOnOutfitSelector(Button button)
 	{
-
+		outfitSelectorAnimator.SetTrigger("Move");
 		mainMenuCG.interactable = false;
+		outfitCG.interactable = true;
 		print("main menu not interactable");
 		isInOutfitSelector = true;
 		outfitSelectorObject.gameObject.SetActive(true);
+		outfitScript.SetButtonsState();
 		// reselectButtonScript.SelectRandomButton();
 		FindObjectOfType<AudioManager>().PlaySoundInstantiate(summonSound);
 
 		ReselectDefaultButton.instance.SetPreviousButton(button);
-		ReselectDefaultButton.instance.SetButton(outfitselectorDefaultButton);
+		ReselectDefaultButton.instance.SetButton(outfitSelectorDefaultButton);
 
 	}
 
@@ -345,5 +364,18 @@ public class MainMenu : MonoBehaviour
 		}
     }
 
+    public void TurnOffObject(GameObject objectArg)
+    {
+        StartCoroutine(DelayTurnOff(objectArg));
+    }
 
+    public IEnumerator DelayTurnOff(GameObject objectArg)
+    {
+        print("start delay");
+        print(objectArg.name);
+		objectArg.SetActive(true);
+		yield return new WaitForSeconds(1);
+        print("After delay");
+		//objectArg.SetActive(false);
+	}
 }

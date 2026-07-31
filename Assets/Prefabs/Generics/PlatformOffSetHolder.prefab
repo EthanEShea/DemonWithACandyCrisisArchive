@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4331728436455756286}
   - component: {fileID: 4602835077931264572}
   - component: {fileID: 299156595786029197}
+  - component: {fileID: 8994016359249133865}
   m_Layer: 0
   m_Name: AnimationHolder
   m_TagString: Untagged
@@ -128,6 +129,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8994016359249133865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3052640946999830310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b7124e5f821aae488db8ad9da683b45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetScript: {fileID: 0}
+  scriptShouldStartOff: 1
 --- !u!1 &7700134380280024081
 GameObject:
   m_ObjectHideFlags: 0

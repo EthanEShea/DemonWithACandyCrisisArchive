@@ -28,6 +28,7 @@ public class DialogueInteraction : MonoBehaviour
     public List<DialogueData> dialougeToShowNormal; // the correct dialouge + animation 
     public List<DialogueData> dialougeToShowFinished; // the text to tell the player what to do
 
+    public int amountTriggersIn = 0;
 
     public InputManager _input;
 
@@ -210,21 +211,30 @@ public class DialogueInteraction : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Player") && !isDead)
-        {
-            isPlayerWithinRange = true;
 
-            TurnOnPromptWindow();
-            DisplayPrompt();
-        }
+		if (other.gameObject.CompareTag("Player") )
+		{
+			amountTriggersIn++;
+            if (!isDead && amountTriggersIn == 1)
+            {
+				isPlayerWithinRange = true;
+
+				TurnOnPromptWindow();
+				DisplayPrompt();
+			}
+		}
     }
 
     private void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player") && !isDead)
-        {
-            FinishedTalking();
-        }
+	{
+		if (other.gameObject.CompareTag("Player"))
+		{
+			amountTriggersIn--;
+			if (!isDead && amountTriggersIn <= 0)
+			{
+				FinishedTalking();
+			}
+		}
     }
 
     // called either by finishing the dialogue or by leaving their range

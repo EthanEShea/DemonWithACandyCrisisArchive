@@ -93,13 +93,13 @@ public class PlayerDeath : MonoBehaviour
     {
         yield return new WaitForSeconds(0.5f);
 
-        print($"RespawnPoint:{playerRespawnPoint} Player is now: {playerController.gameObject.transform.position}");
+       // print($"RespawnPoint:{playerRespawnPoint} Player is now: {playerController.gameObject.transform.position}");
 
     }
 
     public void SetFakeCamera()
     {
-        print("Fake");
+       // print("Fake");
         playerFakeCamera.transform.position = playerCamera.transform.position;
         playerFakeCamera.transform.rotation = playerCamera.transform.rotation;
         playerFakeCamera.SetActive(true);
@@ -107,7 +107,7 @@ public class PlayerDeath : MonoBehaviour
 
     public void EndFakeCamera()
     {
-        print("End Fake");
+      //  print("End Fake");
         playerFakeCamera.SetActive(false);
     }
 

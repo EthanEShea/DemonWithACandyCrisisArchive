@@ -120,8 +120,8 @@ public class GameManager : MonoBehaviour
 		playerController.playerCanvasAnimator.SetTrigger("Off");
         playerController.lolipopCanvas.transform.parent.gameObject.SetActive(false);
         playerController.lolipopCanvas.transform.parent.gameObject.SetActive(false);
-		print("off");
-		print($"{playerController.lolipopCanvas.activeSelf}");
+		//print("off");
+		//print($"{playerController.lolipopCanvas.activeSelf}");
 	}
 
 	public void TurnOnPlayerUI()

@@ -172,7 +172,8 @@ public class PlayerDebugStatsGlobalManager : MonoBehaviour
     public void DataIncreaseDies()
     {
         dataLocal.amountPlayerDies++;
-    }
+		AchievementSaver.instance.GetAchievement(5);
+	}
 
     public int DataGetDies()
     {
@@ -183,6 +184,11 @@ public class PlayerDebugStatsGlobalManager : MonoBehaviour
     public void DataIncreaseJumps()
     {
         dataLocal.amountPlayerJumps++;
+
+  //      if(dataLocal.amountPlayerJumps > 5)
+  //      {
+		//	AchievementSaver.instance.GetAchievement(3);
+		//}
     }
     public int DataGetJumps()
     {

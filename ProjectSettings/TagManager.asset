@@ -18,6 +18,7 @@ TagManager:
   - GlobalScripts
   - Options
   - PlayerMenu
+  - AchievementPopup
   layers:
   - Default
   - TransparentFX

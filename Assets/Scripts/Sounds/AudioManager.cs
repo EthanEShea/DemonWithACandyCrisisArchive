@@ -38,6 +38,8 @@ public class AudioManager : MonoBehaviour
     public GameManager gm;
 
     public TextMeshProUGUI songVolumeText, otherText;
+
+    public int achievementNum = -1;
 	// Start is called before the first frame update
 	void Awake()
     {
@@ -70,7 +72,9 @@ public class AudioManager : MonoBehaviour
         {
             // gm is now assigned and usable
         }
-    }
+
+		AchievementSaver.instance.GetAchievement(0);
+	}
     public Sound FindSound(string name)
     {
         // goes through the sounds array
@@ -439,8 +443,16 @@ public class AudioManager : MonoBehaviour
     {
         float dB = Mathf.Lerp(-20, 20f, volume / 100f);
 
+		if (dB <= -19.9f)
+		{
+			MuteVolumeSFX();
 
-        DirectSetVolumeSFX(dB);
+		}
+		else
+		{
+			DirectSetVolumeSFX(dB);
+		}
+
 
     }
 
@@ -497,8 +509,17 @@ public class AudioManager : MonoBehaviour
     {
         float dB = Mathf.Lerp(-20f, 20f, volume / 100f);
 
+        if(dB <= -19.9f)
+        {
+            MuteVolumeMusic();
+
+		}
+        else
+        {
+			DirectSetVolumeMusic(dB);
+		}
       //  print(dB);
-        DirectSetVolumeMusic(dB);
+
 
     }
 

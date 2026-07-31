@@ -22,7 +22,7 @@ public class PlayerManager : MonoBehaviour
 
     public int skinNumber = 0;
 
-    public Animator demonGirlAnimator, humanManAnimator;
+    public Animator demonGirlAnimator, demonGirlSecond, humanManAnimator, angelicaAnimator;
 
     public void Awake()
     {
@@ -98,7 +98,7 @@ public class PlayerManager : MonoBehaviour
     public void EnableSkin(int skinToGoTo)
     {
         // remove the old skin
-       // print($"skin set: {skinToGoTo}");
+         print($"skin set: {skinToGoTo}");
         skinObjects[skinNumber].SetActive(false);
 
         // assign number
@@ -109,18 +109,26 @@ public class PlayerManager : MonoBehaviour
 
         // demon girl is 1_, human man is 2_
         // could do a modulo thing
-        if(skinToGoTo == 10)
+        if (skinToGoTo >= 11)
         {
-            SetAnimator(humanManAnimator);
+			SetAnimator(angelicaAnimator);
 
+		}
+        else if (skinToGoTo >= 10)
+        {
+			SetAnimator(humanManAnimator);
+		}
+        else if (skinToGoTo >= 6)
+        {
+			SetAnimator(demonGirlSecond);
 		}
         else
         {
             SetAnimator(demonGirlAnimator);
         }
-		//print($"skin set: {skinNumber}");
-		// need to code in the changing of animators
-	}
+        print($"skin set: {skinNumber}");
+        // need to code in the changing of animators
+    }
 
     public void SetAnimator(Animator animator)
     {
@@ -130,6 +138,7 @@ public class PlayerManager : MonoBehaviour
         {
 			playerController._animator = playerAnimator;
 		}
+
 
 	}
 
@@ -155,5 +164,6 @@ public class PlayerManager : MonoBehaviour
         playerController.SetCameraDistance(value);
 
 	}
+
 
 }

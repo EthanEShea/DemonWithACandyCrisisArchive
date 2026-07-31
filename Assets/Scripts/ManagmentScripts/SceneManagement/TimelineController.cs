@@ -112,7 +112,7 @@ public class TimelineController : MonoBehaviour
 	{
 		gm.playerController.CallStopPlayerFreeFall();
 		gm.GivePlayerControls();
-		gm.playerController._animator.SetBool(gm.playerController._animIDFreeFall, false);
+		gm.playerController.SetAnimatorBool(gm.playerController._animIDFreeFall, false);
 
 		// this should also fade in the ui
 		gm.TurnOnPlayerUI();
@@ -150,7 +150,7 @@ public class TimelineController : MonoBehaviour
 		}
 
 		Animator activeAnimator = playerManager.playerAnimator;
-
+		print(activeAnimator.name);
 		if (activeAnimator == null)
 		{
 			Debug.LogWarning("No active player Animator found.");

@@ -10,9 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d2a42d3e13ecfe24386bc0651715e266, type: 3}
-  m_Name: CollectCandy Dark
+  m_Name: 0_StartGame Default
   m_EditorClassIdentifier: 
-  id: collect_candy
-  nameOfAchievement: Collect First Candy!
-  requirementText: Collect your first candy
-  skinNumber: 1
+  id: start_game
+  titleForButton: Default
+  imageToShow: {fileID: 21300000, guid: 68859c9e003fb104988fbd4d878085e1, type: 3}
+  nameOfAchievement: Started the Game!
+  requirementText: Start the game
+  skinNumber: 0

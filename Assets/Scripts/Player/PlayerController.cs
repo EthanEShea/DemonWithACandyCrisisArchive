@@ -114,7 +114,8 @@ public class PlayerController : MonoBehaviour
 	public int _animIDFreeFall;
 	public int _animIDCanFall;
 	public int _animIDFreeFallIndex = 0;
-    public int jumpAnimationAmount = 6;
+    public bool shouldRandomJumpAnimation = false;
+    public int jumpAnimationAmount = 6, jumpAnimationBasicAmount = 3;
     public int jumpAnimationOn = 0;
     private int _animIDMotionSpeed;
     public float pos1; // this is for the roof check
@@ -176,7 +177,7 @@ public class PlayerController : MonoBehaviour
 
     public int distanceFromCameraCurrent = 8, distanceFromCameraMin = 0, distanceFromCameraMax = 20;
 
-
+    public List<Animator> _animators;
     private bool IsCurrentDeviceMouse
     {
         get
@@ -235,7 +236,7 @@ public class PlayerController : MonoBehaviour
         playerCanvasAnimator.SetTrigger("On");
         //lolipopCanvas.gameObject.SetActive(false);
         StartCoroutine(DelayLoli());
-        print("player turn on ui");
+       // print("player turn on ui");
         AssignHolderVariables();
 
         spawnPosition = transform.position;
@@ -268,15 +269,16 @@ public class PlayerController : MonoBehaviour
     public void GainPlayerControl()
     {
         print("gain control");
-		_animator.SetBool(_animIDJump, false);
-		_animator.SetBool(_animIDFreeFall, false);
+		SetAnimatorBool(_animIDJump, false);
+		SetAnimatorBool(_animIDFreeFall, false);
 		SetPlayerControl(true);
 
         _playerInput.actions["Move"].Enable();
         _playerInput.actions["Jump"].Enable();
         _playerInput.actions["JumpHold"].Enable();
-		_animator.SetBool(_animIDJump, false);
-		_animator.SetBool(_animIDFreeFall, false);
+		SetAnimatorBool(_animIDJump, false);
+		SetAnimatorBool(_animIDFreeFall, false);
+        SetAnimatorToScaledTime();
 		//lolipopCanvas.gameObject.SetActive(true);
 	}
 
@@ -287,9 +289,12 @@ public class PlayerController : MonoBehaviour
         _playerInput.actions["Move"].Disable();
         _playerInput.actions["Jump"].Disable();
         _playerInput.actions["JumpHold"].Disable();
-        _animator.SetBool(_animIDJump, false);
-        _animator.SetBool(_animIDFreeFall, false);
-    }
+        SetAnimatorBool(_animIDJump, false);
+        SetAnimatorBool(_animIDFreeFall, false);
+		coyoteJumpTime = 0;
+		jumpBufferIsOn = false;
+        SetAnimatorToUnscaledTime();
+	}
 
     public void GainCameraControl()
     {
@@ -407,7 +412,7 @@ public class PlayerController : MonoBehaviour
         // update animator if using character
         if (_hasAnimator)
         {
-            _animator.SetBool(_animIDGrounded, Grounded);
+            SetAnimatorBool(_animIDGrounded, Grounded);
             //  print("Set bool2" + Grounded);
         }
 
@@ -417,13 +422,37 @@ public class PlayerController : MonoBehaviour
             FindObjectOfType<AudioManager>().PlaySoundInstantiate(landedSFX, true);
 
             // generate number for random jump animation
-            int indexPrev = jumpAnimationOn;
-			jumpAnimationOn = Random.Range(0, jumpAnimationAmount);
-            if(indexPrev == jumpAnimationOn)
-            {
-                jumpAnimationOn = (jumpAnimationOn + 1) % jumpAnimationAmount;
 
+            if (shouldRandomJumpAnimation)
+            {
+				int indexPrev = jumpAnimationOn;
+				jumpAnimationOn = Random.Range(0, jumpAnimationAmount);
+				if (indexPrev == jumpAnimationOn)
+				{
+					jumpAnimationOn = (jumpAnimationOn + 1) % jumpAnimationAmount;
+
+				}
+
+				 SetAnimatorInt(_animIDFreeFallIndex, jumpAnimationOn);
 			}
+            else
+            {
+				
+
+				int indexPrev = jumpAnimationOn;
+				jumpAnimationOn = Random.Range(0, jumpAnimationBasicAmount);
+				if (indexPrev == jumpAnimationOn)
+				{
+					jumpAnimationOn = (jumpAnimationOn + 1) % jumpAnimationBasicAmount;
+
+				}
+
+				SetAnimatorInt(_animIDFreeFallIndex, jumpAnimationOn);
+			}
+
+
+
+
 		}
         if (!Grounded && lastCheckGrounded)
         {
@@ -507,6 +536,11 @@ public class PlayerController : MonoBehaviour
     {
         // on scroll wheel make it go in/out
         // if at min/max don't go any more
+
+        if (LockCameraPosition)
+        {
+            return;
+        }
         if(_input.scrollValue != 0)
 		{
 			//print($"in set: {_input.scrollValue}");
@@ -558,7 +592,7 @@ public class PlayerController : MonoBehaviour
     {
         if (!canMove)
         {
-            _animator.SetFloat(_animIDSpeed, 0);
+            SetAnimatorFloat(_animIDSpeed, 0);
             return;
         }
         // set target speed based on move speed, sprint speed and if sprint is pressed
@@ -645,8 +679,8 @@ public class PlayerController : MonoBehaviour
         // update animator if using character
         if (_hasAnimator)
         {
-            _animator.SetFloat(_animIDSpeed, _animationBlend);
-            _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
+            SetAnimatorFloat(_animIDSpeed, _animationBlend);
+            SetAnimatorFloat(_animIDMotionSpeed, inputMagnitude);
         }
 
 
@@ -711,8 +745,8 @@ public class PlayerController : MonoBehaviour
             // update animator if using character
             if (_hasAnimator)
             {
-                _animator.SetBool(_animIDJump, false);
-                _animator.SetBool(_animIDFreeFall, false);
+                SetAnimatorBool(_animIDJump, false);
+                SetAnimatorBool(_animIDFreeFall, false);
             }
 
             // stop our velocity dropping infinitely when grounded
@@ -757,8 +791,10 @@ public class PlayerController : MonoBehaviour
             // Jump
             if (jumpBufferIsOn)
             {
-                //print("In jump buffer");
-                FindObjectOfType<AudioManager>().PlaySoundInstantiate(jumpSFX, true);
+
+
+				//print("In jump buffer");
+				FindObjectOfType<AudioManager>().PlaySoundInstantiate(jumpSFX, true);
                 AddJumpForce();
                 //  Debug.Log("Jump Velocity: " + _verticalVelocity);  // Should be ~7.67 m/s
                 coyoteJumpTime = 0;
@@ -767,7 +803,7 @@ public class PlayerController : MonoBehaviour
                 if (_hasAnimator)
                 {
 
-                    _animator.SetBool(_animIDJump, true);
+                    SetAnimatorBool(_animIDJump, true);
                 }
                 _jumpTimeoutDelta = JumpTimeout;
                 // stops the falling check at the ttop if you jump 
@@ -804,7 +840,7 @@ public class PlayerController : MonoBehaviour
                 if (_hasAnimator)
                 {
 
-                    _animator.SetBool(_animIDJump, true);
+                    SetAnimatorBool(_animIDJump, true);
                 }
                 _jumpTimeoutDelta = JumpTimeout;
                 // stops the falling check at the ttop if you jump 
@@ -816,7 +852,7 @@ public class PlayerController : MonoBehaviour
 
             if (_hasAnimator)
             {
-                _animator.SetBool(_animIDFreeFall, true);
+                SetAnimatorBool(_animIDFreeFall, true);
                 //_animator.SetInteger(_animIDFreeFallIndex, jumpAnimationOn);
 
             }
@@ -850,7 +886,7 @@ public class PlayerController : MonoBehaviour
             // update animator if using character
             if (_hasAnimator)
             {
-                _animator.SetBool(_animIDFreeFall, true);
+                SetAnimatorBool(_animIDFreeFall, true);
 				//_animator.SetInteger(_animIDFreeFallIndex, jumpAnimationOn);
 			}
 
@@ -937,7 +973,7 @@ public class PlayerController : MonoBehaviour
     public void SetSpeedToZero()
     {
         speedCurrent = 0;
-        _animator.SetFloat(_animIDSpeed, 0);
+        SetAnimatorFloat(_animIDSpeed, 0);
         //print(_animator.GetFloat(_animIDSpeed));
     }
 
@@ -1136,7 +1172,7 @@ public class PlayerController : MonoBehaviour
         // update animator if using character
         if (_hasAnimator)
         {
-            _animator.SetBool(_animIDJump, true);
+            SetAnimatorBool(_animIDJump, true);
         }
         _jumpTimeoutDelta = JumpTimeout;
         // stops the falling check at the ttop if you jump 
@@ -1260,7 +1296,9 @@ public class PlayerController : MonoBehaviour
     {
         hasWon = true;
         SetFakeCamera();
-    }
+        LosePlayerControl();
+
+	}
 
     public void SetFakeCamera()
     {
@@ -1289,12 +1327,13 @@ public class PlayerController : MonoBehaviour
         // sets isPushed to true because they are pushed
         isPushed = true;
 
+		AchievementSaver.instance.GetAchievement(10);
 
 
-        // adjusts the stun animation time
-        stunTime = stunClip.length / _animator.GetFloat("AnimationSpeed");
+		// adjusts the stun animation time
+		stunTime = stunClip.length / _animator.GetFloat("AnimationSpeed");
         // sets teh animation trigger for being pushed
-        _animator.SetBool("Pushed", true);
+        SetAnimatorBool("Pushed", true);
         // starts the timer to stop being stunned (not being able to move)
         StartCoroutine(Stunned());
         // starts the timer to stop being pushed in a direction
@@ -1317,7 +1356,7 @@ public class PlayerController : MonoBehaviour
         canMove = true;
         canJump = true;
         // resets pushed bool to false
-        _animator.SetBool("Pushed", false);
+        SetAnimatorBool("Pushed", false);
     }
 
     // move the player
@@ -1404,12 +1443,68 @@ public class PlayerController : MonoBehaviour
 	public IEnumerator DelayPlayerFreeFall()
 	{
         // prevents player from jumping for a bit
-        _animator.SetBool(_animIDCanFall, false);
-        print("stopped freefalse");
+        SetAnimatorBool(_animIDCanFall, false);
+       // print("stopped freefalse");
         yield return new WaitForSeconds(0.2f);
-		_animator.SetBool(_animIDCanFall, true);
-        print("Start freefal");
+		SetAnimatorBool(_animIDCanFall, true);
+       // print("Start freefal");
 	}
 
+	public void SetAnimatorBool(int num, bool value)
+	{
 
+		for (int i = 0; i < _animators.Count; i++)
+		{
+			_animators[i].SetBool(num, value);
+		}
+	}
+	public void SetAnimatorBool(string num, bool value)
+	{
+
+		for (int i = 0; i < _animators.Count; i++)
+		{
+			_animators[i].SetBool(num, value);
+		}
+
+	}
+
+	public void SetAnimatorFloat(int num, float value)
+	{
+
+		for (int i = 0; i < _animators.Count; i++)
+		{
+			_animators[i].SetFloat(num, value);
+		}
+
+	}
+	public void SetAnimatorInt(int num, int value)
+	{
+
+		for (int i = 0; i < _animators.Count; i++)
+		{
+			_animators[i].SetInteger(num, value);
+		}
+
+	}
+	public void SetAnimatorToUnscaledTime()
+    {
+        for(int i = 0; i < _animators.Count; i++)
+        {
+            _animators[i].updateMode = AnimatorUpdateMode.UnscaledTime;
+		}
+
+		// demonAnimator, manAnimator, angelicaAnimator
+
+	}
+
+	public void SetAnimatorToScaledTime()
+	{
+		for (int i = 0; i < _animators.Count; i++)
+		{
+			_animators[i].updateMode = AnimatorUpdateMode.Normal;
+		}
+
+		// demonAnimator, manAnimator, angelicaAnimator
+
+	}
 }

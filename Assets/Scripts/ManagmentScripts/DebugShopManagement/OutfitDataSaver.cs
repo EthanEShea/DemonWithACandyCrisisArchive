@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class OutfitDataSaver : MonoBehaviour
@@ -14,15 +15,31 @@ public class OutfitDataSaver : MonoBehaviour
 	public DebugStore debugStore;
 
     public AchievementButton currentButton; // disabled this on new one, starts off as default one
+
+	public Color NormalColor = Color.black;                     // Black
+	public Color CantAffordColor = new Color(0.3f, 0.3f, 0.3f); // Dark Grey
+	public Color CanAffordColor = Color.white;                 // White
+	public Color EnabledColor = Color.green;                   // Green
+	public Color DisabledColor = Color.red;
+
+    public TextMeshProUGUI titleOfOutfitText, requirementsText;
+    public AchievementButton previousOnButton;
+    public AchievementButton defaultButtonSkin;
+	private void Awake()
+	{
+        SetSelfCVar();
+	}
 	// Start is called before the first frame update
 	void Start()
     {
-        SetSelfCVar();
+      //  SetSelfCVar();
 		debugStore = FindObjectOfType<DebugStore>();
 		playerManager = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerManager>();
         SetStartingOutfit();
 
-    }
+        AchievementSaver.instance.outfitDataSaverScript = this;
+		//playerManager = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerManager>();
+	}
 
     // Update is called once per frame
     void Update()
@@ -30,10 +47,13 @@ public class OutfitDataSaver : MonoBehaviour
 
     } // 451
 
+
+
     public void SetSelfCVar()
     {
         for (int i = 0; i < buttons.Count; i++)
         {
+            buttons[i].SetAchievementObject(AchievementSaver.instance.achievements[i]);
             buttons[i].outfitSaver = this;
         }
 
@@ -47,6 +67,10 @@ public class OutfitDataSaver : MonoBehaviour
 
 	}
 
+    public void ResetToDefaultSkin()
+    {
+        SetOutfit(defaultButtonSkin);
+    }
 
     public void SetButtonsState()
     {
@@ -65,16 +89,24 @@ public class OutfitDataSaver : MonoBehaviour
 
     }
 
-    public void SetOutfit(AchievementButton scriptObject)
+    public void SetOutfit(AchievementButton scriptObject, bool isTemp = false)
     {
-        // instad call debug store
-        debugStore.ChangePlayerSkin(scriptObject.achievementObject.skinNumber);
+		print(scriptObject.achievementObject.nameOfAchievement);
+		// instad call debug store
+		if (!isTemp)
+        {
+           // print(debugStore);
+            //print(scriptObject);
+			//debugStore.ChangePlayerSkin(scriptObject.achievementObject.skinNumber);
+            previousOnButton = scriptObject;
+		}
+
        //print($"{scriptObject.achievementObject.skinNumber}");
 
         if (currentButton != null)
         {
 			//print($"Deenabled: {currentButton.achievementObject.nameOfAchievement}");
-			currentButton.SetDisabled();
+			currentButton.SetStartingState();
 		}
 
         currentButton = scriptObject;
@@ -82,8 +114,16 @@ public class OutfitDataSaver : MonoBehaviour
         // calls player manager directly
         playerManager.EnableSkin(scriptObject.achievementObject.skinNumber);
 
-        debugStore.ChangePlayerSkin(true);
+        debugStore.ChangePlayerSkin(scriptObject.achievementObject.skinNumber);
+
+        titleOfOutfitText.text = scriptObject.achievementObject.nameOfAchievement;
+		requirementsText.text = scriptObject.achievementObject.requirementText;
+
 	}
 
-
+	public void SetPreviousOutfit()
+    {
+        // on temp change back to current actual outfit
+        SetOutfit(previousOnButton);
+    }
 }

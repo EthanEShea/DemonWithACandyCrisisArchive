@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5981502416333025579}
   - component: {fileID: 5081068671537389054}
   m_Layer: 5
-  m_Name: ItemText (1)
+  m_Name: TitleText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -149,7 +149,7 @@ GameObject:
   - component: {fileID: 4452699473126877466}
   - component: {fileID: 7557428467277910889}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: ButtonText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -398,7 +398,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8854175694485380248}
         m_TargetAssemblyTypeName: AchievementButton, Assembly-CSharp
-        m_MethodName: SetEnabled
+        m_MethodName: ToggleState
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -423,6 +423,10 @@ MonoBehaviour:
   achievementObject: {fileID: 11400000, guid: 71c042e8234231342b4a3c30769a925a, type: 2}
   hasAchieved: 0
   isEnabled: 0
+  button: {fileID: 9098143796368853678}
+  buttonAsset: {fileID: 3717296578403779620}
+  buttonText: {fileID: 7557428467277910889}
+  titleText: {fileID: 5081068671537389054}
   enableObject: {fileID: 0}
   disableObject: {fileID: 0}
   outfitSaver: {fileID: 0}

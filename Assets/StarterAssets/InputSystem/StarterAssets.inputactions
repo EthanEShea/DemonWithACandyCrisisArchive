@@ -99,7 +99,7 @@
                     "name": "Back",
                     "type": "Button",
                     "id": "2633f15b-e6d2-408a-834c-58a81a654e77",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "Press(behavior=2)",
                     "initialStateCheck": false
@@ -108,7 +108,7 @@
                     "name": "Pause",
                     "type": "Button",
                     "id": "21444db4-072d-4a08-afb4-341b5055d6b0",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "Press(behavior=2)",
                     "initialStateCheck": false
@@ -585,6 +585,17 @@
                 },
                 {
                     "name": "",
+                    "id": "65253ac8-fcc6-4fa1-9645-f95ceb81cc65",
+                    "path": "<Mouse>/forwardButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "b07974e7-506d-4523-89a0-c21075353fab",
                     "path": "<Gamepad>/start",
                     "interactions": "",
@@ -785,6 +796,28 @@
                     "name": "",
                     "id": "e5700427-6f47-46ff-ae22-4505c4d3a29a",
                     "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "Back",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "964ba936-cf32-4a07-aab7-da46be101338",
+                    "path": "<Keyboard>/backspace",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "Back",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f63133dc-cc28-4d23-bd77-e41055191304",
+                    "path": "<Mouse>/forwardButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "KeyboardMouse",

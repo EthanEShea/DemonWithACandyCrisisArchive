@@ -312,7 +312,7 @@ public class DebugStore : MonoBehaviour
             }
         }
 
-        AchievementSaver.instance.DeleteData();
+
 
         FindObjectOfType<AudioManager>().PlaySoundInstantiate(dataDeletionSound);
         PlayerDebugStatsGlobalManager.Instance.DeleteSave();
@@ -324,8 +324,8 @@ public class DebugStore : MonoBehaviour
         {
             spawnRandomlyScript.SetCandy();
         }
-
-    }
+		AchievementSaver.instance.DeleteData();
+	}
 
     public void ToggleOptionsMenu(Button button)
     {
@@ -963,6 +963,7 @@ public class DebugStore : MonoBehaviour
 
     public void ChangePlayerSkin(int num)
     {
+        //print(debugStatsLocal);
         // called by outfit data saver
         debugStatsLocal.skinNumber = num;
         // this hsould save and load

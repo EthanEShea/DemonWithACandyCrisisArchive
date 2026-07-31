@@ -19,7 +19,9 @@ public class AchievementSaver : MonoBehaviour
     public AchievementDataCollection achievementCollection; // has all achievment objects
 
 	public string achievementSaveDataName = "/achievementSaveData.txt";
+	public AchievementPopupScript achievementPopupScript;
 
+	public OutfitDataSaver outfitDataSaverScript;
 	public void Awake()
 	{
 		// create self if not already in
@@ -54,31 +56,67 @@ public class AchievementSaver : MonoBehaviour
 		}
 		if (Input.GetKeyDown(KeyCode.Keypad1))
 		{
-			GetAchievement("start_game");
+			GetAchievement(0);
 		}
 		if (Input.GetKeyDown(KeyCode.Keypad2))
 		{
-			GetAchievement("collect_candy");
+			GetAchievement(2);
+		}
+		if (Input.GetKeyDown(KeyCode.Keypad3))
+		{
+			GetAchievement(4);
+		}
+		if (Input.GetKeyDown(KeyCode.KeypadMinus))
+		{
+			GetAllAchievements();
 		}
 
 	}
 
+	public void GetAllAchievements()
+	{
+		for (int i = 0; i < achievementCollection.achievements.Count; i++)
+		{
+			// we found the right achievement name
+
+			if (achievementCollection.achievements[i].collected)
+			{
+				print("Already have achievement");
+				continue;
+			}
+			print("found achievement with that name");
+			achievementCollection.achievements[i].collected = true;
+			//achievementPopupScript.StartPopUp(achievements[i]);
+			
+
+		}
+
+		SaveData();
+		LoadData();
+	}
 
     public void GetAchievement(string name)
     {
+	//	AchievementSaver.instance.GetAchievementState(name);
 		// this should be called by somewhere else
 		// given a name, set it to true
 		// this should also save the data
 
 		// finds the achievement id within the collectoin
 		// sets it to true
-		for(int i = 0; i < achievementCollection.achievements.Count; i++)
+		for (int i = 0; i < achievementCollection.achievements.Count; i++)
 		{
 			// we found the right achievement name
 			if (achievementCollection.achievements[i].id == name)
 			{
-				print("found achievement with that name");
+				if (achievementCollection.achievements[i].collected)
+				{
+					print("Already have achievement");
+					return;
+				}
+					print("found achievement with that name");
 				achievementCollection.achievements[i].collected = true;
+				achievementPopupScript.StartPopUp(achievements[i]);
 			}
 
 		}
@@ -88,7 +126,32 @@ public class AchievementSaver : MonoBehaviour
 		LoadData();
 	}
 
-    public void SaveData()
+
+	public void GetAchievement(int idNum)
+	{
+		//	AchievementSaver.instance.GetAchievement(achievementNum);
+		//	AchievementSaver.instance.GetAchievement(-1);
+		// this should be called by somewhere else
+		// given a name, set it to true
+		// this should also save the data
+
+		// finds the achievement id within the collectoin
+		// sets it to true
+
+		// stop repeating the achievment
+		if (achievementCollection.achievements[idNum].collected == true)
+		{
+			return;
+		}
+		achievementCollection.achievements[idNum].collected = true;
+		achievementPopupScript.StartPopUp(achievements[idNum]);
+
+		SaveData();
+		LoadData();
+	}
+
+
+	public void SaveData()
     {
 		// if achievement collection isn't set yet (no save file)
 		if (achievementCollection == null)
@@ -187,6 +250,9 @@ public class AchievementSaver : MonoBehaviour
 		}
 
 		LoadData();
+		GetAchievement(0);
+		outfitDataSaverScript.ResetToDefaultSkin();
+
 	}
 
 
@@ -196,9 +262,12 @@ public class AchievementSaver : MonoBehaviour
 		// finds teh echivement based on name and returns if gotten or not
 		for (int i = 0; i < achievementCollection.achievements.Count; i++)
 		{
+			//print($"{achievementCollection.achievements[i].id} {achievementCollection.achievements[i].id == name} {name}");
+
 			// we found the right achievement name
 			if (achievementCollection.achievements[i].id == name)
 			{
+				//print($"{achievementCollection.achievements[i].id} {achievementCollection.achievements[i].id == name}  {name}");
 				return achievementCollection.achievements[i].collected ;
 			}
 
