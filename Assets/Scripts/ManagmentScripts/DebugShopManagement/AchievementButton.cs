@@ -157,6 +157,7 @@ public class AchievementButton : MonoBehaviour
 		hasAchieved = true;
 		ChangeButtonColor(outfitSaver.DisabledColor);
 		buttonText.text = "Disabled";
+		print("Got disabled button");
 	}
 
 }

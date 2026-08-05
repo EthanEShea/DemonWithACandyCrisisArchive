@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6894472199629383402}
   - component: {fileID: 2613112409974391218}
   - component: {fileID: 8439224974098812505}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: DeathwallAgain
   m_TagString: Death
   m_Icon: {fileID: 0}

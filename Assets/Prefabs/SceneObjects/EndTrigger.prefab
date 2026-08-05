@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5099791278839472576}
   - component: {fileID: 5835610842770844600}
   - component: {fileID: 6070572971326142482}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: EndTrigger
   m_TagString: End
   m_Icon: {fileID: 0}

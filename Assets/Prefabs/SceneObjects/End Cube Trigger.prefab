@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4261765968406751293}
   - component: {fileID: 7905582347563229623}
   - component: {fileID: 7822535228323171764}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: End Cube Trigger
   m_TagString: End
   m_Icon: {fileID: 0}

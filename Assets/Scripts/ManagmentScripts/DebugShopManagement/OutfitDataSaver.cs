@@ -103,7 +103,7 @@ public class OutfitDataSaver : MonoBehaviour
 
        //print($"{scriptObject.achievementObject.skinNumber}");
 
-        if (currentButton != null)
+        if (currentButton != null && currentButton != scriptObject)
         {
 			//print($"Deenabled: {currentButton.achievementObject.nameOfAchievement}");
 			currentButton.SetStartingState();

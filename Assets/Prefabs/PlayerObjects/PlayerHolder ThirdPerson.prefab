@@ -1031,10 +1031,10 @@ MonoBehaviour:
   playerSprintSpeedBoost: 0
   playerWalkSpeedBoost: 0
   skinNumber: 0
-  demonGirlAnimator: {fileID: 0}
-  demonGirlSecond: {fileID: 0}
-  humanManAnimator: {fileID: 0}
-  angelicaAnimator: {fileID: 0}
+  demonGirlAnimator: {fileID: 898594606486143644}
+  demonGirlSecond: {fileID: 4111336291485839620}
+  humanManAnimator: {fileID: 1203770453976459494}
+  angelicaAnimator: {fileID: 7117652323938624542}
 --- !u!114 &3234459524334086016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1076,7 +1076,7 @@ MonoBehaviour:
   slideThreshold: 0.7
   GroundLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 65
   CinemachineCameraTarget: {fileID: 4135545384466891685}
   virtualCamera: {fileID: 6485943757736674149}
   TopClamp: 90
@@ -5080,7 +5080,7 @@ Transform:
   m_GameObject: {fileID: 3217460797952865927}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.525, z: -8}
+  m_LocalPosition: {x: 0, y: 17.875, z: -5.31}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5741,7 +5741,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3974405109048120074}
-  - component: {fileID: 8926079958031628414}
   - component: {fileID: 7492253718562000185}
   m_Layer: 0
   m_Name: Shadow
@@ -5765,25 +5764,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1180820315283058231}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!119 &8926079958031628414
-Projector:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3561385383596371775}
-  m_Enabled: 0
-  serializedVersion: 2
-  m_NearClipPlane: 0.1
-  m_FarClipPlane: 100
-  m_FieldOfView: 60
-  m_AspectRatio: 1
-  m_Orthographic: 0
-  m_OrthographicSize: 10
-  m_Material: {fileID: 0}
-  m_IgnoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &7492253718562000185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5803,7 +5783,7 @@ MonoBehaviour:
   m_EndAngleFade: 180
   m_UVScale: {x: 1, y: 1}
   m_UVBias: {x: 0, y: 0}
-  m_DecalLayerMask: 254
+  m_DecalLayerMask: 8
   m_ScaleMode: 0
   m_Offset: {x: 0, y: 0, z: 250}
   m_Size: {x: 0.8, y: 0.8, z: 500}
@@ -7069,7 +7049,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3897668133245543104}
-  - component: {fileID: 8260371729645898155}
   - component: {fileID: 3334354791252661998}
   m_Layer: 0
   m_Name: Shadow (1)
@@ -7093,25 +7072,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1180820315283058231}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!119 &8260371729645898155
-Projector:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4543977643976497245}
-  m_Enabled: 0
-  serializedVersion: 2
-  m_NearClipPlane: 0.1
-  m_FarClipPlane: 100
-  m_FieldOfView: 60
-  m_AspectRatio: 1
-  m_Orthographic: 0
-  m_OrthographicSize: 10
-  m_Material: {fileID: 0}
-  m_IgnoreLayers:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &3334354791252661998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7135,7 +7095,7 @@ MonoBehaviour:
   m_ScaleMode: 0
   m_Offset: {x: 0, y: 0, z: 250}
   m_Size: {x: 0.8, y: 0.8, z: 500}
-  m_FadeFactor: 0.08
+  m_FadeFactor: 0.85
 --- !u!1 &4671219124815766450
 GameObject:
   m_ObjectHideFlags: 0

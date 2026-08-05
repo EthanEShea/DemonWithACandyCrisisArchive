@@ -10,6 +10,8 @@ public class BouncePad : MonoBehaviour
     public  float lastPlayTime;
     public  float minDelayBetweenPlays = 0.05f;
 
+    public bool killSelfAfterBounce = false;
+
     public AudioManager audioManager;
     public void Awake()
     {
@@ -41,6 +43,11 @@ public class BouncePad : MonoBehaviour
     {
         objToBounce.gameObject.GetComponent<PlayerController>().Bounce(bounceStength);
         PlaySound();
+
+        if (killSelfAfterBounce)
+        {
+            KillSelf();
+        }
     }
 
     public void PlaySound()
@@ -51,4 +58,9 @@ public class BouncePad : MonoBehaviour
             lastPlayTime = Time.unscaledTime;
         }
     }
+
+    public void KillSelf()
+    {
+		Destroy(gameObject);
+	}
 }

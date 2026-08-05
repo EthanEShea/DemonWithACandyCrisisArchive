@@ -111,7 +111,7 @@ public class DialogueInteraction : MonoBehaviour
         // then branch if player can't talk to them
         // then branch again if the player has already talked to them
         // whether or noth the player has started it yet
-        if (!hasStartedConversation)
+        if (!hasStartedConversation && !isDead)
         {
             StartConversation();
             return;
@@ -183,9 +183,11 @@ public class DialogueInteraction : MonoBehaviour
             {
                 FinishedTalking();
                 KillSelf();
+                return;
             }
-
-            return;
+			TurnOnPromptWindow();
+			DisplayPrompt();
+			return;
         }
 
         if (dialogueDataCurrent.shouldKillSelfAfterThis)
@@ -201,7 +203,8 @@ public class DialogueInteraction : MonoBehaviour
     public void KillSelf()
     {
         isDead = true;
-        Destroy(gameObject, 3f);
+		TurnOffPromptWindow();
+		Destroy(gameObject, 3f);
     }
 
     public bool IsOnLastLineOfDialogue()
@@ -247,7 +250,7 @@ public class DialogueInteraction : MonoBehaviour
         else
         {
             TurnOffDialogueWindow();
-            TurnOffPromptWindow();
+            //TurnOffPromptWindow();
         }
         // StartCoroutine(DelayFrame());
         //print("Ended to prevent jumnp");

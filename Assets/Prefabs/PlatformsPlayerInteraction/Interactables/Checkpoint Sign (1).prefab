@@ -557,7 +557,7 @@ GameObject:
   - component: {fileID: 8393164830346015002}
   - component: {fileID: 7277944438738707374}
   m_Layer: 6
-  m_Name: Text (TMP)
+  m_Name: 'Text Sign (TMP) '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
