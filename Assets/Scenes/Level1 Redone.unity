@@ -9924,6 +9924,7 @@ MonoBehaviour:
     AnimationToPlayName: Close
     shouldTransitionToThisAnimation: 1
     shouldKillSelfAfterThis: 0
+  amountTriggersIn: 0
   _input: {fileID: 0}
   endingTalkingBool: 0
 --- !u!54 &325396237
@@ -10400,7 +10401,7 @@ PrefabInstance:
     - target: {fileID: 72179793156908103, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
       propertyPath: m_RenderingLayerMask
-      value: 129
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 176859228533168212, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
@@ -11240,7 +11241,7 @@ PrefabInstance:
     - target: {fileID: 3049584438193553912, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
       propertyPath: m_RenderingLayerMask
-      value: 129
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3051828323532501345, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
@@ -11540,7 +11541,7 @@ PrefabInstance:
     - target: {fileID: 4925617240113997867, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
       propertyPath: m_RenderingLayerMask
-      value: 129
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4928821409437905869, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
@@ -11936,7 +11937,7 @@ PrefabInstance:
     - target: {fileID: 6253856322512874394, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
       propertyPath: m_RenderingLayerMask
-      value: 137
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6257698756047352574, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
@@ -12071,7 +12072,7 @@ PrefabInstance:
     - target: {fileID: 7706057869453055588, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
       propertyPath: m_RenderingLayerMask
-      value: 129
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8077075074079789368, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
@@ -12276,7 +12277,7 @@ PrefabInstance:
     - target: {fileID: 8516600133056716931, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
       propertyPath: m_RenderingLayerMask
-      value: 129
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8519794538104636778, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
@@ -12491,7 +12492,7 @@ PrefabInstance:
     - target: {fileID: 9070425905945451292, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
       propertyPath: m_RenderingLayerMask
-      value: 129
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9173783671317046693, guid: 5c99790009516cd479140b56fb5e77a1,
         type: 3}
@@ -38196,6 +38197,7 @@ MonoBehaviour:
     AnimationToPlayName: Close
     shouldTransitionToThisAnimation: 1
     shouldKillSelfAfterThis: 0
+  amountTriggersIn: 0
   _input: {fileID: 0}
   endingTalkingBool: 0
 --- !u!54 &921372331
@@ -103783,7 +103785,7 @@ PrefabInstance:
     - target: {fileID: 4830870907962723494, guid: a01c035469d0aba42af1f1d36333c1de,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -64.38
+      value: -71.1
       objectReference: {fileID: 0}
     - target: {fileID: 4830870907962723494, guid: a01c035469d0aba42af1f1d36333c1de,
         type: 3}
@@ -103793,7 +103795,7 @@ PrefabInstance:
     - target: {fileID: 4830870907962723494, guid: a01c035469d0aba42af1f1d36333c1de,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -37.82
+      value: -111.2
       objectReference: {fileID: 0}
     - target: {fileID: 4830870907962723494, guid: a01c035469d0aba42af1f1d36333c1de,
         type: 3}
