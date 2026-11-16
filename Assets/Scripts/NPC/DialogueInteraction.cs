@@ -44,10 +44,12 @@ public class DialogueInteraction : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
-        // if player presses E,
-        // if player is within range
-        if (_input.interact && isPlayerWithinRange)
+        // stops during paused
+		if (Time.timeScale == 0f)
+			return;
+		// if player presses E,
+		// if player is within range
+		if (_input.interact && isPlayerWithinRange)
         {
             _input.interact = false;
             _input.talk = false;
@@ -256,7 +258,7 @@ public class DialogueInteraction : MonoBehaviour
         //print("Ended to prevent jumnp");
         StartCoroutine(DelayFrame());
         endingTalkingBool = true;
-        isPlayerWithinRange = false;
+       // isPlayerWithinRange = false;
         dm.TurnOnPlayerMovement();
         hasStartedConversation = false;
         StartCoroutine(DelayFrame());

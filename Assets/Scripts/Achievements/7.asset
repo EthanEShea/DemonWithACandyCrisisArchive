@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d2a42d3e13ecfe24386bc0651715e266, type: 3}
-  m_Name: 15_FormalSkirt
+  m_Name: 7
   m_EditorClassIdentifier: 
   id: collect_no_candy_level
-  titleForButton: Garters
+  titleForButton: Cat
   imageToShow: {fileID: 21300000, guid: 8e09257c2450c6b4b9bb7fbfbbfea4b7, type: 3}
-  nameOfAchievement: Candy Hater
-  requirementText: Finish a level without collecting any candy
-  skinNumber: 15
+  nameOfAchievement: Headpats
+  requirementText: Stand ontop of Box Girl
+  skinNumber: 6

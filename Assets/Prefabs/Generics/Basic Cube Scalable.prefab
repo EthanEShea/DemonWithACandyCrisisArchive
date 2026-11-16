@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 3757110991662628303}
   - component: {fileID: 8509138218510788389}
   - component: {fileID: 8107934456250714868}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Basic Cube Scalable
-  m_TagString: End
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

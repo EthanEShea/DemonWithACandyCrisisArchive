@@ -98,7 +98,7 @@ public class PlayerManager : MonoBehaviour
     public void EnableSkin(int skinToGoTo)
     {
         // remove the old skin
-         print($"skin set: {skinToGoTo}");
+       //  print($"skin set: {skinToGoTo}");
         skinObjects[skinNumber].SetActive(false);
 
         // assign number
@@ -126,7 +126,7 @@ public class PlayerManager : MonoBehaviour
         {
             SetAnimator(demonGirlAnimator);
         }
-        print($"skin set: {skinNumber}");
+        //print($"skin set: {skinNumber}");
         // need to code in the changing of animators
     }
 

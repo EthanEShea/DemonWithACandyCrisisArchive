@@ -16,7 +16,7 @@ public class AudioManager : MonoBehaviour
     public Sound[] mainMenuMusic;
     public Sound[] gamePlayMusic;
     public Sound[] sounds;
-    public Sound buttonHoverSFX;
+    public Sound buttonHoverSFX, pushAwaySound;
     public static AudioManager instance;
     public AudioSource songCurrentlyPlaying;
 
@@ -27,6 +27,7 @@ public class AudioManager : MonoBehaviour
     public float fadeInOutSpeed = 0.5f;
     public float songVolumeMax; // this is the music's current volume before transitioning
 
+    // in the mixer you need to right click on volume to expose it, then rename it in the expose variable to volume
     public List<AudioMixerGroup> audioMixerGroupMusics, audioMixerGroupSFXs;
 
 
@@ -534,13 +535,14 @@ public class AudioManager : MonoBehaviour
         {
         //    print("Set music");
             audioMixerGroupMusics[i].audioMixer.SetFloat("volume", volume);
+            //print($"{audioMixerGroupMusics[i].audioMixer.name}, {audioMixerGroupMusics[i].audioMixer.GetFloat("volume", out volume)} {volume}");
         //    print(volume);
         }
 
-       // float f;
-       // print(audioMixerGroupMusics[0].audioMixer.GetFloat("volume", out f));
-       // print(f);
-        SaveData();
+	   // float f;
+	   // print(audioMixerGroupMusics[0].audioMixer.GetFloat("volume", out f));
+	   // print(f);
+		SaveData();
     }
 
     public void SaveData()

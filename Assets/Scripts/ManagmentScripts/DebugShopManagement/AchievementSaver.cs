@@ -46,26 +46,26 @@ public class AchievementSaver : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-		if (Input.GetKeyDown(KeyCode.Keypad0))
-		{
-			LoadData();
-		}
-		if (Input.GetKeyDown(KeyCode.KeypadPeriod))
-		{
-			LoadData();
-		}
-		if (Input.GetKeyDown(KeyCode.Keypad1))
-		{
-			GetAchievement(0);
-		}
-		if (Input.GetKeyDown(KeyCode.Keypad2))
-		{
-			GetAchievement(2);
-		}
-		if (Input.GetKeyDown(KeyCode.Keypad3))
-		{
-			GetAchievement(4);
-		}
+		//if (Input.GetKeyDown(KeyCode.Keypad0))
+		//{
+		//	LoadData();
+		//}
+		//if (Input.GetKeyDown(KeyCode.KeypadPeriod))
+		//{
+		//	LoadData();
+		//}
+		//if (Input.GetKeyDown(KeyCode.Keypad1))
+		//{
+		//	GetAchievement(0);
+		//}
+		//if (Input.GetKeyDown(KeyCode.Keypad2))
+		//{
+		//	GetAchievement(2);
+		//}
+		//if (Input.GetKeyDown(KeyCode.Keypad3))
+		//{
+		//	GetAchievement(4);
+		//}
 		if (Input.GetKeyDown(KeyCode.KeypadMinus))
 		{
 			GetAllAchievements();

@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01168325da23df044ab1e1e2916d66a8, type: 3}
-  m_Name: Rock 1
+  m_Name: Level 7 Void End
   m_EditorClassIdentifier: 
   nameOfSound: 
-  clip: {fileID: 8300000, guid: 82044713303b4f3469d915d66491862e, type: 3}
-  volume: 1
+  clip: {fileID: 8300000, guid: 5373d843d61a3d941af0d519ea98e0f1, type: 3}
+  volume: 0.624
   volumeOriginal: 0.1
-  pitch: 1
+  pitch: 0.3
   loop: 1
-  audioMixerGroup: {fileID: 24300002, guid: 7f39a7cdf3aee3643ab811cfa12f5cae, type: 2}
+  audioMixerGroup: {fileID: 24300002, guid: a046120ea1fe42a4dba514d57b7993af, type: 2}
   source: {fileID: 0}

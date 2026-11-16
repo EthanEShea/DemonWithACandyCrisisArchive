@@ -1092,7 +1092,7 @@ public class PlayerController : MonoBehaviour
         _cinemachineTargetYaw = gameObject.transform.rotation.eulerAngles.y;
         //CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(0, gameObject.transform.rotation.eulerAngles.y, 0);
         //print(rotation.eulerAngles);        print(gameObject.transform.rotation.eulerAngles);
-        print(CinemachineCameraTarget.transform.rotation.eulerAngles);
+       // print(CinemachineCameraTarget.transform.rotation.eulerAngles);
 
     }
 

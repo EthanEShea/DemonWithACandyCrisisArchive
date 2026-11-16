@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01168325da23df044ab1e1e2916d66a8, type: 3}
-  m_Name: 1MainMenu Echo
+  m_Name: Level 6 BoxLevel
   m_EditorClassIdentifier: 
   nameOfSound: 
   clip: {fileID: 8300000, guid: 5373d843d61a3d941af0d519ea98e0f1, type: 3}

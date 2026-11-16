@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LevelSelectMirrorBox : MonoBehaviour
 {
@@ -8,6 +9,9 @@ public class LevelSelectMirrorBox : MonoBehaviour
     public bool isMirrored = false;
     public GameObject isMirroredCheckBox;
     public GameObject regularLevelSelect, mirroredLevelSelect;
+    public List<LevelSelectButton> buttons;
+    public List<Texture> images;
+    public MainMenu mainMenuScript;
     // need access to the saving and needs to load itself whenever it starts
     // it needs refence to just 2 objects of the level selects
     // should on start load them and thats it
@@ -19,7 +23,9 @@ public class LevelSelectMirrorBox : MonoBehaviour
     void Start()
     {
         // call itself using save data
-        LoadState();
+        SetupLevelSelect();
+
+		LoadState();
 
 	}
 
@@ -31,7 +37,23 @@ public class LevelSelectMirrorBox : MonoBehaviour
 
 	}
 
-    public void ToggleMirroredState()
+	private void SetupLevelSelect()
+	{
+		for (int i = 0; i < buttons.Count; i++)
+		{
+
+
+            Button button = buttons[i].levelButton;
+            buttons[i].levelPicture.texture = images[i % images.Count];
+			int levelNumber = i;
+            buttons[i].levelNumText.text = $"Level: {i}";
+			button.onClick.RemoveAllListeners();
+			button.onClick.AddListener(() => mainMenuScript.PlayLevel(levelNumber));
+		}
+	}
+
+
+	public void ToggleMirroredState()
     {
 		// called by the button
 		SetMirroredState(!isMirrored);

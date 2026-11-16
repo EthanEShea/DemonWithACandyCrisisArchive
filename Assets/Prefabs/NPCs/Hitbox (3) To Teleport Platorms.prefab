@@ -120,3 +120,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformsToSpawnIn: {fileID: 0}
   canTrigger: 1
+  spawnInObjectsSFX: {fileID: 11400000, guid: f8f344d43459f89408966738aafc7e6e, type: 2}

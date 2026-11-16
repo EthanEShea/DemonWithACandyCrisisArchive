@@ -37,11 +37,21 @@ public class MainMenu : MonoBehaviour
     {
         levelTransition = GameObject.FindGameObjectWithTag("Transition").GetComponent<LevelTransitionManager>();
         playerStatManager = GameObject.FindGameObjectWithTag("AudioManager").GetComponent<PlayerDebugStatsGlobalManager>();
-        reselectButtonScript = gameObject.GetComponent<ReselectDefaultButton>();
-        settingManagerScript = GetComponent<SettingsManager>();
-    }
 
-    public void TurnOffPausing()
+        settingManagerScript = GetComponent<SettingsManager>();
+
+	}
+	public void Start()
+	{
+		reselectButtonScript = ReselectDefaultButton.instance;
+		//print($"{reselectButtonScript.gameObject.name}");
+        if(mainMenuDefaultButton == null)
+        {
+            return;
+        }
+		reselectButtonScript.SetButton(mainMenuDefaultButton);
+	}
+	public void TurnOffPausing()
     {
         if (settingManagerScript)
         {
@@ -184,16 +194,19 @@ public class MainMenu : MonoBehaviour
     public void SpawnConfirmationPopup(Action onYes, CanvasGroup canvasGroup, Button button)
     {
         // action is the function itself
+        print($"Spawned pop up {onYes}");
         GameObject popUp = Instantiate(confirmationPopup, confirmationPopup.transform.position, confirmationPopup.transform.rotation);
         ConfirmationPopUP popUpScript = popUp.GetComponent<ConfirmationPopUP>();
         popUpScript.Show(onYes, canvasGroup,reselectButtonScript);
         ReselectDefaultButton.instance.SetPreviousButton(button);
         areYouSureScript = popUpScript;
-    }
 
 
-    // Update is called once per frame
-    void Update()
+	}
+
+
+	// Update is called once per frame
+	void Update()
     {
         if(_input == null)
         {

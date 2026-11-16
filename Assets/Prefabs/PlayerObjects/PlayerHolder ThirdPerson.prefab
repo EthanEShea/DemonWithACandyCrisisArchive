@@ -1377,7 +1377,7 @@ GameObject:
   - component: {fileID: 838897009620271955}
   - component: {fileID: 5303193888972037719}
   - component: {fileID: 4493826753106648156}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2550,7 +2550,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8182660959859259399}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LolipopStuff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2587,7 +2587,7 @@ GameObject:
   - component: {fileID: 8392356616727458752}
   - component: {fileID: 8934179284762097878}
   - component: {fileID: 3045629522028377874}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3318,7 +3318,7 @@ GameObject:
   - component: {fileID: 1871171410363676444}
   - component: {fileID: 5381799245399388153}
   - component: {fileID: 8524915698093433707}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3650,7 +3650,7 @@ GameObject:
   - component: {fileID: 4948918924534757890}
   - component: {fileID: 7147307958731136155}
   - component: {fileID: 6402857365436596202}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4197,7 +4197,7 @@ GameObject:
   - component: {fileID: 1530718676911135547}
   - component: {fileID: 4973843051689058565}
   - component: {fileID: 5478130355763110384}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4302,7 +4302,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 518513184662606472}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5080,7 +5080,7 @@ Transform:
   m_GameObject: {fileID: 3217460797952865927}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 17.875, z: -5.31}
+  m_LocalPosition: {x: 0, y: 1.525, z: -8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6063,7 +6063,7 @@ Animator:
   m_Avatar: {fileID: 9000000, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
   m_Controller: {fileID: 9100000, guid: efa87f33e6de00f4f9470e3ea1699323, type: 2}
   m_CullingMode: 1
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -6227,8 +6227,8 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
   m_Controller: {fileID: 9100000, guid: efa87f33e6de00f4f9470e3ea1699323, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
+  m_CullingMode: 1
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -6314,7 +6314,7 @@ GameObject:
   - component: {fileID: 479587618481564901}
   - component: {fileID: 6948459655790537219}
   - component: {fileID: 3666730386343579869}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6429,7 +6429,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 8f89c4a9e8faef04cba22a827fcef13a, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -6722,7 +6722,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1137878048822373851}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9385,7 +9385,7 @@ GameObject:
   - component: {fileID: 4821173034226369576}
   - component: {fileID: 1636208789416719521}
   - component: {fileID: 1486095084931538212}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9717,7 +9717,7 @@ GameObject:
   - component: {fileID: 6943176522133790975}
   - component: {fileID: 3372793212461639974}
   - component: {fileID: 2994432341186567055}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10301,7 +10301,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2455594256029041735}
   - component: {fileID: 4029739511907013188}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11129,7 +11129,7 @@ Animator:
   m_Avatar: {fileID: 9000000, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
   m_Controller: {fileID: 9100000, guid: efa87f33e6de00f4f9470e3ea1699323, type: 2}
   m_CullingMode: 1
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -12375,7 +12375,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3019666042673523020}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13083,7 +13083,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2467867634521026770}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: DashStuff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13252,7 +13252,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8820747620795195776}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13362,7 +13362,7 @@ Animator:
   m_Avatar: {fileID: 9000000, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
   m_Controller: {fileID: 9100000, guid: efa87f33e6de00f4f9470e3ea1699323, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -14311,7 +14311,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8123883309827006290}
   - component: {fileID: 3039246186852880909}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Slider (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14453,6 +14453,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Crown1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2a0cf5ed4f043794c9d5e3148cdf3218,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14717,6 +14722,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2467867634521026770}
     m_Modifications:
+    - target: {fileID: 1683024417379396751, guid: 49d4c851cbc10d0468492587724666c4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2935364016683291396, guid: 49d4c851cbc10d0468492587724666c4,
         type: 3}
       propertyPath: m_Pivot.x
@@ -14828,10 +14838,20 @@ PrefabInstance:
       propertyPath: m_FillAmount
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3871358311348674479, guid: 49d4c851cbc10d0468492587724666c4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 4780685947739794160, guid: 49d4c851cbc10d0468492587724666c4,
         type: 3}
       propertyPath: m_Name
       value: DashSlider Better
+      objectReference: {fileID: 0}
+    - target: {fileID: 4780685947739794160, guid: 49d4c851cbc10d0468492587724666c4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6997715510347092505, guid: 49d4c851cbc10d0468492587724666c4,
         type: 3}
@@ -14994,10 +15014,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1350248527826127497, guid: 14c729c1359ba4b4895c91cbef87d069,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3485669515094047145, guid: 14c729c1359ba4b4895c91cbef87d069,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7303906986856873942, guid: 14c729c1359ba4b4895c91cbef87d069,
         type: 3}
       propertyPath: m_Name
       value: Slider ON Own
+      objectReference: {fileID: 0}
+    - target: {fileID: 7303906986856873942, guid: 14c729c1359ba4b4895c91cbef87d069,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7303906986856873942, guid: 14c729c1359ba4b4895c91cbef87d069,
         type: 3}

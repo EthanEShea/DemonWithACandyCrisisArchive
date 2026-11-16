@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a42d3e13ecfe24386bc0651715e266, type: 3}
   m_Name: 19_ RingLeader
   m_EditorClassIdentifier: 
-  id: bonk
+  id: talk_before_teleport
   titleForButton: Ring Leader
   imageToShow: {fileID: 21300000, guid: 8e09257c2450c6b4b9bb7fbfbbfea4b7, type: 3}
   nameOfAchievement: Bonked!
-  requirementText: Get pushed back by a door/platform
+  requirementText: Talk to boxgirl before she teleports away
   skinNumber: 19

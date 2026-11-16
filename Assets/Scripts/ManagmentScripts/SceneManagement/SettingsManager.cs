@@ -65,6 +65,7 @@ public class SettingsManager : MonoBehaviour
 		// pause input or if we are already paused and they press back button)
 		if (gm._input.pause || (isPaused && gm._input.goBack))
         {
+            print("press puased");
             if (!allowedToPause)
             {
                // Debug.LogAssertion(allowedToPause);
@@ -152,8 +153,9 @@ public class SettingsManager : MonoBehaviour
     }
 
     public void ClosePauseMenu()
-    {
-        pauseMenu.SetActive(false);
+	{
+		ReselectDefaultButton.instance.ClosedMenuGoToGamePlay();
+		pauseMenu.SetActive(false);
 		candyNumberObject.SetActive(false);
 		gm.TurnOnGame();
 
@@ -163,7 +165,7 @@ public class SettingsManager : MonoBehaviour
         StartCoroutine(DelayFrame());
 
         // causes button selector to stop
-        ReselectDefaultButton.instance.ClosedMenuGoToGamePlay();
+
     }
 
     public IEnumerator DelayFrame()
@@ -207,6 +209,7 @@ public class SettingsManager : MonoBehaviour
 
 	public void TurnOffOutfitSelector()
 	{
+        print("turned off outfit");
 		outfitSelectorAnimator.SetTrigger("Move");
 		mainMenuCG.interactable = true;
 		outfitCG.interactable = false;
@@ -223,10 +226,11 @@ public class SettingsManager : MonoBehaviour
 
 	public void TurnOnOutfitSelector(Button button)
 	{
+		print("main menu not interactable");
 		outfitSelectorAnimator.SetTrigger("Move");
 		mainMenuCG.interactable = false;
 		outfitCG.interactable = true;
-		print("main menu not interactable");
+
 		isInOutfitSelector = true;
 		outfitSelectorObject.gameObject.SetActive(true);
 		outfitScript.SetButtonsState();

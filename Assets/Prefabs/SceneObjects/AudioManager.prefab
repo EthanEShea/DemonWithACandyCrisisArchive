@@ -227,7 +227,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2314406840968068113
 RectTransform:
   m_ObjectHideFlags: 0
@@ -588,7 +588,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1435118310561263555
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1024,18 +1024,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 97ae14c91db948b4fb0c78cb2f7738ed, type: 2}
   - {fileID: 11400000, guid: 94b0d98a0bc643f4eb34fef42f3f2846, type: 2}
   - {fileID: 11400000, guid: 647457923c0451846832e711301dc1c1, type: 2}
-  - {fileID: 11400000, guid: 547e2e3e4bfe2384fb5c70c03a58b410, type: 2}
-  - {fileID: 11400000, guid: ebe685fe8791d644892af7256cefb48d, type: 2}
   - {fileID: 11400000, guid: 9a13c613c4041ca41b5c02f2a1e6ab3b, type: 2}
-  - {fileID: 11400000, guid: 647457923c0451846832e711301dc1c1, type: 2}
-  - {fileID: 11400000, guid: 647457923c0451846832e711301dc1c1, type: 2}
-  - {fileID: 11400000, guid: 647457923c0451846832e711301dc1c1, type: 2}
-  - {fileID: 11400000, guid: 647457923c0451846832e711301dc1c1, type: 2}
-  - {fileID: 11400000, guid: 647457923c0451846832e711301dc1c1, type: 2}
-  - {fileID: 11400000, guid: 647457923c0451846832e711301dc1c1, type: 2}
-  - {fileID: 11400000, guid: 647457923c0451846832e711301dc1c1, type: 2}
+  - {fileID: 11400000, guid: eab4339d144335a4499acb0977139aa3, type: 2}
+  - {fileID: 11400000, guid: 2cf43189887b8be47a70f30731b169fe, type: 2}
+  - {fileID: 11400000, guid: 124d1603b3b69b34181d2d8f4835497e, type: 2}
+  - {fileID: 11400000, guid: 0f552fe65021e1c49826b2f1f4c02c53, type: 2}
+  - {fileID: 11400000, guid: 73e5a3b6f7bef374f994d7c70a2c2543, type: 2}
+  - {fileID: 11400000, guid: 9826903b53b19f14dbfc71e0278c3299, type: 2}
+  - {fileID: 11400000, guid: ea9dda1e3a04f6445b20a53553b706fa, type: 2}
+  - {fileID: 11400000, guid: eae553f5894651a48b60bc40a255e7d5, type: 2}
+  - {fileID: 11400000, guid: 9a777edd3d829dc408392e5a767e53bf, type: 2}
   sounds: []
   buttonHoverSFX: {fileID: 11400000, guid: 25ef83e69e8a7964592b3a4f22b8da25, type: 2}
+  pushAwaySound: {fileID: 11400000, guid: a6b4485562801fc49a453ffc1ffb267c, type: 2}
   songCurrentlyPlaying: {fileID: 0}
   amountOfSoundsSoFar: 0
   shouldFadeIn: 0
@@ -1046,6 +1047,7 @@ MonoBehaviour:
   audioMixerGroupMusics:
   - {fileID: 24300002, guid: 7f39a7cdf3aee3643ab811cfa12f5cae, type: 2}
   - {fileID: 24300002, guid: a046120ea1fe42a4dba514d57b7993af, type: 2}
+  - {fileID: 24300002, guid: 9a3e10e0920a1914db47463fa4e165d4, type: 2}
   audioMixerGroupSFXs:
   - {fileID: 24300002, guid: e5c64160d8db3d54181c92225215f2b8, type: 2}
   - {fileID: 24300002, guid: ef51af42d9e1d40499e7ccd432289a0c, type: 2}
@@ -1226,7 +1228,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &9010316787497721010
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1361,7 +1363,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2834891731416759048
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1550,6 +1552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06f21951295d65843b6e81dee6b12c03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  childToTurnOn: {fileID: 7791172271024558529}
   achievementToShow: {fileID: 0}
   popupAnimation: {fileID: 1419579214847877393}
   achievementImage: {fileID: 3426600714039860615}
@@ -1699,6 +1702,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 7a4f18f79b8a6764bb19404c9d2dfe3f, type: 2}
   - {fileID: 2100000, guid: 284a08f98d836204184421f8f2d1dfd2, type: 2}
   - {fileID: 2100000, guid: 11e91fcf50c8dd1479c0cdc858af9ce6, type: 2}
+  - {fileID: 2100000, guid: 316b58af414baca43aaf3e627051367b, type: 2}
   isShaderMuted: 1
 --- !u!114 &6467889445166484146
 MonoBehaviour:

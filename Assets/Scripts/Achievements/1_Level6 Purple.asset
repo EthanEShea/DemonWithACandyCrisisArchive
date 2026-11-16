@@ -15,6 +15,6 @@ MonoBehaviour:
   id: level_6
   titleForButton: Purple
   imageToShow: {fileID: 21300000, guid: ed6b23767c4aa59449f33565651ab889, type: 3}
-  nameOfAchievement: Entering the box zone
+  nameOfAchievement: Entering the Box Zone
   requirementText: Beat level 6
   skinNumber: 1

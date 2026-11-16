@@ -14,7 +14,7 @@ public class EnemyPushBackPlayer : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        pushSFX = AudioManager.instance.pushAwaySound;
     }
 
     // Update is called once per frame

@@ -172,6 +172,8 @@ public class PlayerDebugStatsGlobalManager : MonoBehaviour
     public void DataIncreaseDies()
     {
         dataLocal.amountPlayerDies++;
+
+        // die for first time
 		AchievementSaver.instance.GetAchievement(5);
 	}
 
@@ -199,7 +201,10 @@ public class PlayerDebugStatsGlobalManager : MonoBehaviour
     public void DataIncreaseCandy()
     {
         dataLocal.amountPlayerCandy++;
-    }
+
+        // collect first candy
+		AchievementSaver.instance.GetAchievement(3);
+	}
     public int DataGetCandy()
     {
         return dataLocal.amountPlayerCandy;

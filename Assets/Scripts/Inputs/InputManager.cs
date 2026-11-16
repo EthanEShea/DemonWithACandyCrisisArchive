@@ -53,7 +53,30 @@ then call the input in another script with _input.{veryTopVar} == true;
 	 * 
 	 */
 
+	private void Start()
+	{
 
+	}
+
+	private void Update()
+	{
+		if(Time.timeScale == 0)
+		{
+			if(UnityEngine.Input.GetMouseButtonDown(0))
+			{
+				// this is a backup during the pause menu if the player wants to go back to keyboard, they can
+				TurnOnMouse();
+			}
+		}
+		else if (UnityEngine.Input.GetKeyDown(KeyCode.Escape)){
+			TurnOnMouse();
+		}
+		else if (UnityEngine.Input.GetButtonDown("Submit"))
+		{
+			// Your code here
+			ReselectDefaultButton.instance.GoBackToPreviousButton();
+		}
+	}
 	public void OnBack(InputValue value)///
 	{
 		//print("Q");
@@ -202,8 +225,15 @@ then call the input in another script with _input.{veryTopVar} == true;
     }
 
     public void TurnOnMouse()
-    {
-        SetCursorState(false);
+	{
+		if (ReselectDefaultButton.instance.CheckIfOnController())
+		{
+			return;
+		}
+		//print("TURN ON MOUSER");
+		SetCursorState(false);
     }
+
+
 
 }

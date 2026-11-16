@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a42d3e13ecfe24386bc0651715e266, type: 3}
   m_Name: 16_ Idol
   m_EditorClassIdentifier: 
-  id: collect_no_candy_level
+  id: pipe_fall
   titleForButton: Idol A
   imageToShow: {fileID: 21300000, guid: 8e09257c2450c6b4b9bb7fbfbbfea4b7, type: 3}
   nameOfAchievement: Candy Hater
-  requirementText: Finish a level without collecting any candy
+  requirementText: Fall back into the pipe in mirrored box level
   skinNumber: 16

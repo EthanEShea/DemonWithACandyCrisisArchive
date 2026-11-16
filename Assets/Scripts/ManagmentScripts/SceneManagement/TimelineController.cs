@@ -17,10 +17,10 @@ public class TimelineController : MonoBehaviour
 		gm = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
 		playerManager = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerManager>();
 
-		print("in start of timeline script");
+		//print("in start of timeline script");
 		if (isBeginningAnimation)
 		{
-			print("played timeline");
+			//print("played timeline");
 			director.stopped += GivePlayerControl;
 			PlayTimeline();
 		}
@@ -50,7 +50,7 @@ public class TimelineController : MonoBehaviour
 			{
 				isTimelineOn = false;
 				CallToEnd();
-				print("is timeline now false");
+				//print("is timeline now false");
 				isTimelineOn = false;
 				canSkip = false;
 			}

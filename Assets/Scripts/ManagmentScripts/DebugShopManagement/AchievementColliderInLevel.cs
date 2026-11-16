@@ -31,5 +31,13 @@ public class AchievementColliderInLevel : MonoBehaviour
         }
 	}
 
+    public void AchievementsTiedToThis()
+    {
+		AchievementSaver.instance.GetAchievement(2); // find tan boxgirl
+		AchievementSaver.instance.GetAchievement(6); // stand on boxgirl
+		AchievementSaver.instance.GetAchievement(11); // hit by door
+		AchievementSaver.instance.GetAchievement(16); // fall into pipe
+	}
+
 
 }

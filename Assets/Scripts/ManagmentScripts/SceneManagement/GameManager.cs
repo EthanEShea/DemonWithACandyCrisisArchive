@@ -109,8 +109,8 @@ public class GameManager : MonoBehaviour
 		playerController.lolipopCanvas.transform.parent.gameObject.SetActive(false);
 		playerController.lolipopCanvas.transform.parent.gameObject.SetActive(false);
         StartCoroutine(DelayTurnOffPlayerUI());
-		print("off");
-        print($"{playerController.lolipopCanvas.activeSelf}");
+		//print("off");
+       // print($"{playerController.lolipopCanvas.activeSelf}");
 	}
 
     public IEnumerator DelayTurnOffPlayerUI()

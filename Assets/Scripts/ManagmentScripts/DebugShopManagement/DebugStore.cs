@@ -17,8 +17,8 @@ public class DebugStore : MonoBehaviour
     public static DebugStore debugStore;
     public DebugStats debugStatsLocal;
     public ShopItemCollection shopItemCollectionLocal;
-
-    public bool isInDebugStore = false, shouldTriggerEffects = false;
+	public List<ShopItemDefinition> shopItems;
+	public bool isInDebugStore = false, shouldTriggerEffects = false;
     public AudioManager audioManager;
     public int volume;
 
@@ -50,8 +50,11 @@ public class DebugStore : MonoBehaviour
 
     public MainMenu mainMenuScript;
     public Button debugStoreDefaultButton;
+	public GameObject shopButtonPrefab;
+	public Transform shopButtonParent;
+	public Sound summonSound, deSummonSound, dataDeletionSound, cantAffordSound, boughtSound, enableSound, disableSound;
 
-    public Sound summonSound, deSummonSound, dataDeletionSound, cantAffordSound, boughtSound, enableSound, disableSound;
+    public int totalNotPurchase = 0;
     // Start is called before the first frame update
     void Start()
     {
@@ -64,7 +67,10 @@ public class DebugStore : MonoBehaviour
 		//print($"{gamePlaySaveData}");
 		LoadCandyData();
         LoadCameraData();
-        LoadButtonData();
+
+		CreateShopButtons();
+
+		LoadButtonData();
         TriggerAllItems();
         //DebugStats debugStats = new DebugStats { candyAmount = 0 };
 
@@ -75,7 +81,31 @@ public class DebugStore : MonoBehaviour
         //print(debugStatsLoaded.candyAmount);
     }
 
+	public void CreateShopButtons()
+	{
+		buttonObjects.Clear();
 
+		foreach (ShopItemDefinition shopItem in shopItems)
+		{
+			GameObject newButton = Instantiate(
+				shopButtonPrefab,
+				shopButtonParent
+			);
+
+			ShopItemData buttonData =
+				newButton.GetComponent<ShopItemData>();
+
+           // print($"{shopItem.idOfItem}");
+			buttonData.Initialize(shopItem);
+
+			buttonObjects.Add(newButton);
+		}
+        if(buttonObjects.Count <= 0)
+        {
+            return;
+        }
+        debugStoreDefaultButton = buttonObjects[0].GetComponent<Button>();
+	}
 	public void DeleteAudioDataReference()
     {
         audioManager.DeleteDataLogic();
@@ -138,7 +168,7 @@ public class DebugStore : MonoBehaviour
     {
         for(int i = 0; i < shopItemCollectionLocal.items.Count; i++)
         {
-            if (shopItemCollectionLocal.items[i].nameOfItem == nameOfItem)
+            if (shopItemCollectionLocal.items[i].idOfItem == nameOfItem)
             {
                 return shopItemCollectionLocal.items[i];
 
@@ -528,41 +558,44 @@ public class DebugStore : MonoBehaviour
         shopItemCollectionLocal = JsonUtility.FromJson<ShopItemCollection>(saveString);
         if (PlayerPrefs.HasKey("CandyData"))
         {
-            Debug.Log("CandyData: " + PlayerPrefs.GetString("CandyData"));
+           // Debug.Log("CandyData: " + PlayerPrefs.GetString("CandyData"));
         }
 
         if (PlayerPrefs.HasKey("ShopItemData"))
         {
-            Debug.Log("ShopItemData: " + PlayerPrefs.GetString("ShopItemData"));
+           // Debug.Log("ShopItemData: " + PlayerPrefs.GetString("ShopItemData"));
         }
         LoadAllButtons();
     }
-    public void LoadAllButtons()
-    {
+	public void LoadAllButtons()
+	{
+		Dictionary<string, ShopItemDataLowLevel> savedItems =
+			new Dictionary<string, ShopItemDataLowLevel>();
 
-        // trigger on debugStore summon and on every purchase, but not the enable/disable
-        for(int i = 0; i < buttonObjects.Count; i++)
-        {
-            ShopItemData itemData = buttonObjects[i].GetComponent<ShopItemData>();
+        //print(shopItemCollectionLocal.items);
+		foreach (ShopItemDataLowLevel savedItem in shopItemCollectionLocal.items)
+		{
+			savedItems[savedItem.idOfItem] = savedItem;
+		}
 
+		foreach (GameObject buttonObject in buttonObjects)
+		{
+			ShopItemData itemData =
+				buttonObject.GetComponent<ShopItemData>();
 
-            for (int j = 0; j < shopItemCollectionLocal.items.Count; j++)
-            {
-                ShopItemDataLowLevel itemDataSaveDataLowLevel = shopItemCollectionLocal.items[j];
-                if (itemDataSaveDataLowLevel.nameOfItem == itemData.nameOfItem)
-                {
-                    itemData.isEnabled = itemDataSaveDataLowLevel.isEnabled;
-                    itemData.isPurchased = itemDataSaveDataLowLevel.isPurchased;
+			if (savedItems.TryGetValue(
+				itemData.idOfItem,
+				out ShopItemDataLowLevel savedData))
+			{
+				itemData.isEnabled = savedData.isEnabled;
+				itemData.isPurchased = savedData.isPurchased;
+			}
 
-                    break;
-                }
-            }
-            // change button color for feedback
-            ChangeButtonColor(itemData);
-        }
-    }
+			ChangeButtonColor(itemData);
+		}
+	}
 
-    public void ChangeButtonColor(ShopItemData itemData)
+	public void ChangeButtonColor(ShopItemData itemData)
     {
         // purchased -> enabled = green, disabled = red
         // not purchased -> can afford = white, can't afford = grey
@@ -593,7 +626,9 @@ public class DebugStore : MonoBehaviour
                 itemData.ChangeButtonColor(CantAffordColor);
                 itemData.SetText();
             }
-        }
+            totalNotPurchase++;
+
+		}
     }
 
     public void ToggleEnable(ShopItemData itemData)
@@ -614,14 +649,14 @@ public class DebugStore : MonoBehaviour
     public void EnableTrue(ShopItemData itemData)
     {
         itemData.isEnabled = true;
-		settingsDictionary[itemData.nameOfItem] = itemData.isEnabled;
+		settingsDictionary[itemData.idOfItem] = itemData.isEnabled;
 		ChangeButtonColor(itemData);
 		FindObjectOfType<AudioManager>().PlaySoundInstantiate(enableSound);
 	}
     public void EnableFalse(ShopItemData itemData)
     {
         itemData.isEnabled = false;
-		settingsDictionary[itemData.nameOfItem] = itemData.isEnabled;
+		settingsDictionary[itemData.idOfItem] = itemData.isEnabled;
 		ChangeButtonColor(itemData);
 		FindObjectOfType<AudioManager>().PlaySoundInstantiate(disableSound);
 
@@ -658,8 +693,16 @@ public class DebugStore : MonoBehaviour
             ToggleEnable(itemData);
         }
         else if(debugStatsLocal.candyAmount >= itemData.costOfItem){
-            // deduct cost from candy int
-            DecreaseCandyAmount(itemData.costOfItem);
+			// deduct cost from candy int
+
+
+			AchievementSaver.instance.GetAchievement(12); // first purchase achievement
+			totalNotPurchase--;
+            if(totalNotPurchase <= 0)
+            {
+				AchievementSaver.instance.GetAchievement(13); // purchase all of debug store
+			}
+			DecreaseCandyAmount(itemData.costOfItem);
 
             
             FindObjectOfType<AudioManager>().PlaySoundInstantiate(boughtSound);
@@ -735,28 +778,28 @@ public class DebugStore : MonoBehaviour
     public void InterpreteDictionary(ShopItemDataLowLevel itemData)
     {
         // go through each thing in the save and do its corrosponding 
-        if (functionDictionary.TryGetValue(itemData.nameOfItem, out var action))
+        if (functionDictionary.TryGetValue(itemData.idOfItem, out var action))
         {
             // set the value of it
-			settingsDictionary[itemData.nameOfItem] = itemData.isEnabled;
+			settingsDictionary[itemData.idOfItem] = itemData.isEnabled;
 			action.Invoke(itemData.isEnabled);
         }
         else
         {
-            print($"\"{itemData.nameOfItem}\" function doesn't exist");
+            print($"\"{itemData.idOfItem}\" function doesn't exist");
         }
     }
 
     public void InterpreteDictionary(ShopItemData itemData)
     {
         // go through each thing in the save and do its corrosponding 
-        if (functionDictionary.TryGetValue(itemData.nameOfItem, out var action))
+        if (functionDictionary.TryGetValue(itemData.idOfItem, out var action))
         {
             action.Invoke(itemData.isEnabled);
         }
         else
         {
-            print($"\"{itemData.nameOfItem}\" function doesn't exist");
+            print($"\"{itemData.idOfItem}\" function doesn't exist");
         }
     }
 
@@ -766,7 +809,7 @@ public class DebugStore : MonoBehaviour
         for (int i = 0; i < buttonObjects.Count; i++)
         {
             ShopItemData itemData = buttonObjects[i].GetComponent<ShopItemData>();
-            if(itemData.nameOfItem == itemName)
+            if(itemData.idOfItem == itemName)
             {
                 return itemData;
             }

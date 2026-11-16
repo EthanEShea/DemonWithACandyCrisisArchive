@@ -174,12 +174,22 @@ public class LevelTransitionManager : MonoBehaviour
         audioManager.gm.playerController.HasWonLevel();
 
         if(audioManager.gm.fm.candyToCollectTotal == 0){
+            // collected no candy
+            print("no candy collected:)");
             AchievementSaver.instance.GetAchievement(4);
         }
-		if (audioManager.gm.fm.candyToCollectTotal >= 5)
+
+		if (audioManager.gm.fm.candyToCollectTotal == audioManager.gm.fm.candyTotalInScene)
 		{
-			AchievementSaver.instance.GetAchievement(3);
+			// collected all candy
+			AchievementSaver.instance.GetAchievement(21);
 		}
+		if (SceneManager.GetActiveScene().buildIndex == 1)
+        {
+            // beat box level
+			AchievementSaver.instance.GetAchievement(1);
+		}
+
 
 		// called by the level transition
 		// return to main menu if its not in the main run
@@ -196,7 +206,9 @@ public class LevelTransitionManager : MonoBehaviour
                 // then we finished the game
                 PlayerDebugStatsGlobalManager.Instance.DataCompletedFullRun();
 
-            }
+                // complete the final level
+				//AchievementSaver.instance.GetAchievement(14);
+			}
 
             PlayTransitionIn(SceneManager.GetActiveScene().buildIndex + 1);
         }

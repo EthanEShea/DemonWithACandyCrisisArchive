@@ -7,6 +7,7 @@ public class HitBoxTeleportInPlatforms : MonoBehaviour
 
 	public GameObject platformsToSpawnIn;
 	public bool canTrigger = true;
+	public Sound spawnInObjectsSFX;
 	void Start()
 	{
 		platformsToSpawnIn.SetActive(false);
@@ -32,7 +33,7 @@ public class HitBoxTeleportInPlatforms : MonoBehaviour
 	public void TeleportInBoxGirl()
 	{
 		platformsToSpawnIn.SetActive(true);
-
+		FindObjectOfType<AudioManager>().PlaySoundInstantiate(spawnInObjectsSFX);
 	}
 
 }

@@ -19,16 +19,32 @@ public class ReselectDefaultButton : MonoBehaviour
     public Button[] allButtonsStore;
 
     public bool shouldReselectButton = true;
+	public PlayerInput playerInput; // 		playerInput = FindObjectOfType<PlayerInput>();
 
-    void Start()
-    {
-        if (instance == null)
+	private void Awake()
+	{
+        // doenst need ot kill self since part of parent
+		if (instance != null)
+		{
+			instance.OnSceneChange();
+		}
+	}
+	void Start()
+	{
+		print($"PLAYER INPUT SHOUDL BE SET HERE: {gameObject.name}");
+		playerInput = FindObjectOfType<PlayerInput>();
+		if (instance == null)
         {
+            OnSceneChange();
+
+			print($"set instance: {gameObject.name}");
             instance = this;
         }
         else
-        {
-            Destroy(gameObject);
+		{
+			instance.OnSceneChange();
+			print($"set instance: {gameObject.name}");
+			Destroy(gameObject);
             return;
         }
        // DontDestroyOnLoad(gameObject);
@@ -36,14 +52,15 @@ public class ReselectDefaultButton : MonoBehaviour
 
     }
     void Update()
-    {
-        if (!shouldReselectButton)
+	{
+
+		if (!shouldReselectButton)
         {
             return;
         }
         if ((EventSystem.current.currentSelectedGameObject == null || !EventSystem.current.currentSelectedGameObject.activeInHierarchy) && Gamepad.current != null)
         {
-
+            return;
             print("setting random button");
             // Check if the user is trying to navigate with controller
             Vector2 nav = Gamepad.current.leftStick.ReadValue();
@@ -85,7 +102,11 @@ public class ReselectDefaultButton : MonoBehaviour
         }
     }
 
-
+    public void OnSceneChange()
+	{
+		print($"PLAYER INPUT SHOUDL BE SET HERE: {gameObject.name}");
+		playerInput = FindObjectOfType<PlayerInput>();
+	}
     public bool CheckButton(GameObject defaultButton)
     {
         if (defaultButton == null || !defaultButton.activeInHierarchy)
@@ -226,25 +247,75 @@ public class ReselectDefaultButton : MonoBehaviour
         {
 
             return;
-        }
-        SetButton(previousButton);
+		}        
+        // do this for every button other than the starting buttons
+		if (EventSystem.current.currentSelectedGameObject != null)
+		{
+			EventSystem.current.currentSelectedGameObject.gameObject.GetComponent<ButtonSFXOnHover>().ResetButtonVisual();
+
+		}
+		// if not on controller dont need it to be set
+		//if (!CheckIfOnController())
+		//{
+		//	return;
+		//}
+
+
+
+		print("set button from previous");
+		SetButton(previousButton);
     }
     public void SetButton(Button buttonToSet)
     {
+		if (EventSystem.current.currentSelectedGameObject != null)
+		{
+			EventSystem.current.currentSelectedGameObject.gameObject.GetComponent<ButtonSFXOnHover>().ResetButtonVisual();
 
-        currentButton = buttonToSet.gameObject;
-        EventSystem.current.SetSelectedGameObject(buttonToSet.gameObject);
-        //print(currentButton.name);
+		}
+
+		currentButton = buttonToSet.gameObject;
+		if (!CheckIfOnController())
+		{
+			return;
+		}
+		EventSystem.current.SetSelectedGameObject(buttonToSet.gameObject);
+        print(currentButton.name);
     }
 
     public void ClosedMenuGoToGamePlay()
-    {
-        shouldReselectButton = false;
-        EventSystem.current.SetSelectedGameObject(null);
+	{
+		shouldReselectButton = false;
+		currentButton.GetComponent<ButtonSFXOnHover>().ResetButtonVisual();
+		if (EventSystem.current.currentSelectedGameObject == null)
+		{
+            print("button is null");
+			return;
+		}
+		print($"{EventSystem.current.currentSelectedGameObject.gameObject.name}");
+        EventSystem.current.currentSelectedGameObject.gameObject.GetComponent<ButtonSFXOnHover>().ResetButtonVisual();
+
+
+		EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void OpenedMenuPausedButtons()
     {
         shouldReselectButton = true;
     }
+
+	public bool CheckIfOnController()
+	{
+        //print($"{playerInput.currentControlScheme}");
+		if (playerInput.currentControlScheme == "KeyboardMouse")
+		{
+			//print("is keyabord");
+			return false;
+		}
+        else
+        {
+            //print("on controolller");
+        }
+            return true;
+	}
+
 }

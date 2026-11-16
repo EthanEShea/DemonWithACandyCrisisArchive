@@ -91,7 +91,7 @@ public class OutfitDataSaver : MonoBehaviour
 
     public void SetOutfit(AchievementButton scriptObject, bool isTemp = false)
     {
-		print(scriptObject.achievementObject.nameOfAchievement);
+		//print(scriptObject.achievementObject.nameOfAchievement);
 		// instad call debug store
 		if (!isTemp)
         {
@@ -119,6 +119,7 @@ public class OutfitDataSaver : MonoBehaviour
         titleOfOutfitText.text = scriptObject.achievementObject.nameOfAchievement;
 		requirementsText.text = scriptObject.achievementObject.requirementText;
 
+
 	}
 
 	public void SetPreviousOutfit()
@@ -126,4 +127,83 @@ public class OutfitDataSaver : MonoBehaviour
         // on temp change back to current actual outfit
         SetOutfit(previousOnButton);
     }
+
+
+#if UNITY_EDITOR
+[ContextMenu("Assign Achievements To Buttons")]
+public void AssignAchievementsToButtons()
+{
+    AchievementSaver saver =
+        FindObjectOfType<AchievementSaver>(true);
+
+    if (saver == null)
+    {
+        Debug.LogError("AchievementSaver not found!");
+        return;
+    }
+
+    int count = Mathf.Min(
+        buttons.Count,
+        saver.achievements.Count
+    );
+
+    for (int i = 0; i < count; i++)
+    {
+        AchievementButton button = buttons[i];
+        AchievementDataLowLevel achievement = saver.achievements[i];
+
+        if (button == null || achievement == null)
+            continue;
+
+        // Assign achievement
+        UnityEditor.Undo.RecordObject(
+            button, "Assign Achievement"
+        );
+
+        button.achievementObject = achievement;
+
+        UnityEditor.PrefabUtility
+            .RecordPrefabInstancePropertyModifications(button);
+
+        UnityEditor.EditorUtility.SetDirty(button);
+
+        // Update title text
+        if (button.titleText != null)
+        {
+            UnityEditor.Undo.RecordObject(
+                button.titleText, "Update Outfit Title"
+            );
+
+            button.titleText.text = achievement.titleForButton;
+
+            UnityEditor.PrefabUtility
+                .RecordPrefabInstancePropertyModifications(button.titleText);
+
+            UnityEditor.EditorUtility.SetDirty(button.titleText);
+        }
+
+        // Update button text
+        if (button.buttonText != null)
+        {
+            UnityEditor.Undo.RecordObject(
+                button.buttonText, "Update Outfit Button Text"
+            );
+
+            button.buttonText.text = "Locked";
+
+            UnityEditor.PrefabUtility
+                .RecordPrefabInstancePropertyModifications(button.buttonText);
+
+            UnityEditor.EditorUtility.SetDirty(button.buttonText);
+        }
+    }
+
+    UnityEditor.SceneManagement.EditorSceneManager
+        .MarkSceneDirty(gameObject.scene);
+
+    Debug.Log($"Assigned and updated {count} outfit buttons!");
+}
+#endif
+
+
 }

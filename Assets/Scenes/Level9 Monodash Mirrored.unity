@@ -243632,6 +243632,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shadow
       objectReference: {fileID: 0}
+    - target: {fileID: 4090704323664591796, guid: c2a46987873f3d943812fe553cb5efbd,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7271168201957761380, guid: c2a46987873f3d943812fe553cb5efbd,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -273169,6 +273174,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Candy (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6574798018403375125, guid: 340929fbfe77a1b439c4cddf4cde7c52,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -329970,7 +329980,7 @@ MonoBehaviour:
   dialogueState: 0
   isPlayerWithinRange: 0
   isPlayerAbleToTalkToMe: 1
-  shouldKillSelfAtEnd: 1
+  shouldKillSelfAtEnd: 0
   isDead: 0
   dm: {fileID: 0}
   promptToShow: 
@@ -330001,8 +330011,8 @@ MonoBehaviour:
     shouldTransitionToThisAnimation: 1
     shouldKillSelfAfterThis: 0
   dialougeToShowNormal:
-  - dialogueAsset: {fileID: 11400000, guid: 14afb99f8b4153d43aa3933b01618f97, type: 2}
-    dialogueText: I gently open the door
+  - dialogueAsset: {fileID: 11400000, guid: 027fb484ecfd1604784c0592a868e402, type: 2}
+    dialogueText: You gently open the door
     functionToCall:
       m_PersistentCalls:
         m_Calls:
@@ -330018,18 +330028,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-    objectAnimator: {fileID: 7401019469829183151}
+    objectAnimator: {fileID: 0}
     AnimationToPlayName: 
     shouldTransitionToThisAnimation: 0
     shouldKillSelfAfterThis: 0
   dialougeToShowFinished:
-  - dialogueAsset: {fileID: 11400000, guid: 6b21ed5aaf535e64485a7a9e13704551, type: 2}
-    dialogueText: This is the finished text, go do the objective
+  - dialogueAsset: {fileID: 11400000, guid: 027fb484ecfd1604784c0592a868e402, type: 2}
+    dialogueText: Please just go into blue orb
     functionToCall:
       m_PersistentCalls:
         m_Calls: []
-    objectAnimator: {fileID: 7401019469829183151}
-    AnimationToPlayName: Close
+    objectAnimator: {fileID: 0}
+    AnimationToPlayName: 
     shouldTransitionToThisAnimation: 1
     shouldKillSelfAfterThis: 0
   amountTriggersIn: 0

@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class AchievementPopupScript : MonoBehaviour
 {
+    public GameObject childToTurnOn;
     public AchievementDataLowLevel achievementToShow;
 
     public Animator popupAnimation;
@@ -32,6 +33,7 @@ public class AchievementPopupScript : MonoBehaviour
     // 
     public void StartPopUp(AchievementDataLowLevel achievementToShowArg)
     {
+        childToTurnOn.SetActive(true);
 		achievementListToShow.Enqueue(achievementToShowArg);
 
         ShowNextPopup();
