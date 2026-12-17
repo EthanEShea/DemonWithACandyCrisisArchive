@@ -4020,21 +4020,6 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3367171489354008974, guid: 50ba054ef288022419ee2c3d89e36615,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 6736228998756567132}
-    - target: {fileID: 3367171489354008974, guid: 50ba054ef288022419ee2c3d89e36615,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: TurnOffOutfitSelector
-      objectReference: {fileID: 0}
-    - target: {fileID: 3367171489354008974, guid: 50ba054ef288022419ee2c3d89e36615,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SettingsManager, Assembly-CSharp
-      objectReference: {fileID: 0}
     - target: {fileID: 3660562449197185909, guid: 50ba054ef288022419ee2c3d89e36615,
         type: 3}
       propertyPath: m_Name

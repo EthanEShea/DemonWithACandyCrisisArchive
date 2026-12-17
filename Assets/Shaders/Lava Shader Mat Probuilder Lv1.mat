@@ -129,7 +129,7 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _UnscaledTime: 34.729897
+    - _UnscaledTime: 42.25383
     - _WaveHeight: 0
     - _WaveSpread: 0
     - _WorkflowMode: 1
@@ -139,6 +139,6 @@ Material:
     - _Color: {r: 0.05, g: 0.0033333336, b: 0, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FlowDirection: {r: 0.1, g: -1, b: 0, a: 0}
-    - _FoamColor: {r: 1, g: 0.1262136, b: 0, a: 0}
+    - _FoamColor: {r: 2, g: 0.2524272, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

@@ -76155,6 +76155,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1508223659332035106, guid: a01c035469d0aba42af1f1d36333c1de,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2436347234698730053, guid: a01c035469d0aba42af1f1d36333c1de,
         type: 3}
       propertyPath: m_Size.x
@@ -76860,6 +76865,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2032647499}
+    - target: {fileID: 7886627319678382177, guid: a01c035469d0aba42af1f1d36333c1de,
+        type: 3}
+      propertyPath: achievementNum
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -86502,7 +86512,7 @@ PrefabInstance:
     - target: {fileID: 6948450061978386463, guid: 71aacbf4ea45f584f969b50096cb956d,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -48.19
+      value: -49.10213
       objectReference: {fileID: 0}
     - target: {fileID: 6948450061978386463, guid: 71aacbf4ea45f584f969b50096cb956d,
         type: 3}

@@ -97,7 +97,7 @@ public class PlayerController : MonoBehaviour
 
     // player
     public float speedCurrent;
-    private float _animationBlend;
+    public float _animationBlend;
     private float _targetRotation = 0.0f;
     private float _rotationVelocity;
     public float _verticalVelocity;
@@ -279,6 +279,8 @@ public class PlayerController : MonoBehaviour
 		SetAnimatorBool(_animIDJump, false);
 		SetAnimatorBool(_animIDFreeFall, false);
         SetAnimatorToScaledTime();
+
+
 		//lolipopCanvas.gameObject.SetActive(true);
 	}
 
@@ -592,7 +594,10 @@ public class PlayerController : MonoBehaviour
     {
         if (!canMove)
         {
-            SetAnimatorFloat(_animIDSpeed, 0);
+            print("cant move speed 0");
+            _animationBlend = 0;
+
+			SetAnimatorFloat(_animIDSpeed, 0);
             return;
         }
         // set target speed based on move speed, sprint speed and if sprint is pressed
@@ -679,13 +684,15 @@ public class PlayerController : MonoBehaviour
         // update animator if using character
         if (_hasAnimator)
         {
+           // print($"{_animationBlend}");
             SetAnimatorFloat(_animIDSpeed, _animationBlend);
             SetAnimatorFloat(_animIDMotionSpeed, inputMagnitude);
         }
 
 
 
-    }
+
+	}
 
     public void PlayMovingSFX()
     {
@@ -895,7 +902,7 @@ public class PlayerController : MonoBehaviour
         // apply gravity over time if under terminal (multiply by delta time twice to linearly speed up over time)
 
         // apply gravity over time if under terminal (multiply by delta time twice to linearly speed up over time)
-        if (_verticalVelocity < _terminalVelocity && _controller.enabled == true)
+        if (_controller.enabled == true)
         {
             if (!hasGravity)
             {
@@ -915,8 +922,8 @@ public class PlayerController : MonoBehaviour
             return;
         }
         // apply gravity over time if under terminal (multiply by delta time twice to linearly speed up over time)
-        if (_verticalVelocity < _terminalVelocity && _controller.enabled == true)
-        {
+        if (_controller.enabled == true) //_verticalVelocity < _terminalVelocity && 
+		{
             _verticalVelocity += Gravity * Time.deltaTime;
             _controller.Move(new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
@@ -929,8 +936,8 @@ public class PlayerController : MonoBehaviour
             return;
         }
         // apply gravity over time if under terminal (multiply by delta time twice to linearly speed up over time)
-        if (_verticalVelocity < _terminalVelocity && _controller.enabled == true)
-        {
+        if (_controller.enabled == true) //_verticalVelocity < _terminalVelocity && 
+		{
             _verticalVelocity += Gravity * Time.deltaTime;
             _controller.Move(new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.unscaledDeltaTime);
 
@@ -973,8 +980,9 @@ public class PlayerController : MonoBehaviour
     public void SetSpeedToZero()
     {
         speedCurrent = 0;
+        _animationBlend = 0;
         SetAnimatorFloat(_animIDSpeed, 0);
-        //print(_animator.GetFloat(_animIDSpeed));
+        print(_animator.GetFloat(_animIDSpeed));
     }
 
     // stops the jump and jump hold intputs from the input manager
@@ -1294,10 +1302,11 @@ public class PlayerController : MonoBehaviour
 
     public void HasWonLevel()
     {
+        print("has won level");
         hasWon = true;
-        SetFakeCamera();
+        SetFakeCamera(); // this causes player camera to move
         LosePlayerControl();
-
+        // should turn off player camera?
 	}
 
     public void SetFakeCamera()

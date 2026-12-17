@@ -249,7 +249,7 @@ public class MainMenu : MonoBehaviour
 
    public void TurnOffLevelSelect()
     {
-		levelSelectAnimator.SetTrigger("Move");
+		levelSelectAnimator.SetTrigger("MoveOut");
 		levelSelectCG.interactable = false;
 		mainMenuCG.interactable = true;
         
@@ -279,7 +279,7 @@ public class MainMenu : MonoBehaviour
     
     public void TurnOffControls()
 	{
-		controlsAnimator.SetTrigger("Move");
+		controlsAnimator.SetTrigger("MoveOut");
 
 		mainMenuCG.interactable = true;
         controlsCG.interactable = false;
@@ -310,7 +310,7 @@ public class MainMenu : MonoBehaviour
 
 	public void TurnOffOutfitSelector()
 	{
-        outfitSelectorAnimator.SetTrigger("Move");
+        outfitSelectorAnimator.SetTrigger("MoveOut");
 		mainMenuCG.interactable = true;
         outfitCG.interactable = false;
 		isInOutfitSelector = false;

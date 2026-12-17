@@ -178,7 +178,7 @@ public class SettingsManager : MonoBehaviour
 
 	public void TurnOffControls()
 	{
-		controlsAnimator.SetTrigger("Move");
+		controlsAnimator.SetTrigger("MoveOut");
 
 		mainMenuCG.interactable = true;
 		controlsCG.interactable = false;
@@ -210,7 +210,7 @@ public class SettingsManager : MonoBehaviour
 	public void TurnOffOutfitSelector()
 	{
         print("turned off outfit");
-		outfitSelectorAnimator.SetTrigger("Move");
+		outfitSelectorAnimator.SetTrigger("MoveOut");
 		mainMenuCG.interactable = true;
 		outfitCG.interactable = false;
 		isInOutfitSelector = false;

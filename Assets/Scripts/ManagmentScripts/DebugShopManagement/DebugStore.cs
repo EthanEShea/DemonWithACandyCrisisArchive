@@ -393,7 +393,7 @@ public class DebugStore : MonoBehaviour
     {
         if (isInDebugStore)
         {
-            debugStoreAnimator.SetTrigger("Move");
+            debugStoreAnimator.SetTrigger("MoveOut");
         }
         print("debug menu pause");
         FindObjectOfType<AudioManager>().PlaySoundInstantiate(deSummonSound);

@@ -714,7 +714,7 @@ MonoBehaviour:
     m_ClipIn: 0
     m_Asset: {fileID: -1695358054597649550}
     m_Duration: 8
-    m_TimeScale: 1
+    m_TimeScale: 0.5
     m_ParentTrack: {fileID: 1002700542972921387}
     m_EaseInDuration: 0
     m_EaseOutDuration: 0

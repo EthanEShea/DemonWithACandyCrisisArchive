@@ -16,5 +16,5 @@ MonoBehaviour:
   titleForButton: Black
   imageToShow: {fileID: 21300000, guid: 8e09257c2450c6b4b9bb7fbfbbfea4b7, type: 3}
   nameOfAchievement: Candy Lover
-  requirementText: Collect 5 candy in a level
+  requirementText: Collect your first candy!
   skinNumber: 3

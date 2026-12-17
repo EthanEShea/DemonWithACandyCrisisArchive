@@ -45,7 +45,7 @@ public class DialogueInteraction : MonoBehaviour
     void Update()
     {
         // stops during paused
-		if (Time.timeScale == 0f)
+		if (Time.timeScale == 0f || isDead)
 			return;
 		// if player presses E,
 		// if player is within range
@@ -115,6 +115,7 @@ public class DialogueInteraction : MonoBehaviour
         // whether or noth the player has started it yet
         if (!hasStartedConversation && !isDead)
         {
+            print("start convo");
             StartConversation();
             return;
         }
@@ -129,9 +130,11 @@ public class DialogueInteraction : MonoBehaviour
         }
       //  print("Going onto next line/exiting");
         ContinueConversation();
-    }
+		print($"{name} {hasStartedConversation}, {isDead}, continue convo");
+	}
 
-    public void StartConversation()
+
+	public void StartConversation()
     {
         TurnOffPromptWindow(); // turn off the prompt to talk
         TurnOnDialogueWindow(); // turn on the dialogue box
@@ -238,6 +241,7 @@ public class DialogueInteraction : MonoBehaviour
 			if (!isDead && amountTriggersIn <= 0)
 			{
 				FinishedTalking();
+				isPlayerWithinRange = false; // need this since not doing direct triggers
 			}
 		}
     }
@@ -258,7 +262,7 @@ public class DialogueInteraction : MonoBehaviour
         //print("Ended to prevent jumnp");
         StartCoroutine(DelayFrame());
         endingTalkingBool = true;
-       // isPlayerWithinRange = false;
+       // isPlayerWithinRange = false; // need this since not doing direct triggers
         dm.TurnOnPlayerMovement();
         hasStartedConversation = false;
         StartCoroutine(DelayFrame());

@@ -10,10 +10,11 @@ public class PlayerForceJumpAnimation : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        playerManager = gameObject.GetComponent<PlayerManager>();
 		animator = playerManager.playerAnimator;
         //animator = GetComponent<Animator>();
         print(animator.name);
-        animator.SetBool("Jump", true);
+        animator.SetBool(triggerToTriggerName, true);
 		//animator.SetBool("Jump", false);
 	}
 

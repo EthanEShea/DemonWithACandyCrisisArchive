@@ -60,12 +60,16 @@ then call the input in another script with _input.{veryTopVar} == true;
 
 	private void Update()
 	{
-		if(Time.timeScale == 0)
+		if(UnityEngine.Input.GetMouseButtonDown(0))
 		{
-			if(UnityEngine.Input.GetMouseButtonDown(0))
+			if(Time.timeScale == 0)
 			{
 				// this is a backup during the pause menu if the player wants to go back to keyboard, they can
-				TurnOnMouse();
+				Cursor.lockState = CursorLockMode.None;
+			}
+			else
+			{
+				Cursor.lockState = CursorLockMode.Locked;
 			}
 		}
 		else if (UnityEngine.Input.GetKeyDown(KeyCode.Escape)){

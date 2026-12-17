@@ -66,7 +66,9 @@ public class Settings : MonoBehaviour
     public void DeleteDataVolume()
     {
         audioManager.DeleteData();
-        SetSliderOnStartSFX();
+		isMutedSFX = false;
+		isMutedMusic = false;
+		SetSliderOnStartSFX();
         SetSliderOnStartMusic();
         SetSliderOnStartController();
     }
@@ -386,7 +388,7 @@ public class Settings : MonoBehaviour
     {
         if (isInOptions)
         {
-            optionsAnimator.SetTrigger("Move");
+            optionsAnimator.SetTrigger("MoveOut");
         }
         print("options menu pause");
         FindObjectOfType<AudioManager>().PlaySoundInstantiate(deSummonSound);
