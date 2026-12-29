@@ -128,7 +128,10 @@ public class DialogueInteraction : MonoBehaviour
             DisplayLineImmediatly();
             return;
         }
-      //  print("Going onto next line/exiting");
+        //  print("Going onto next line/exiting");
+        // play function if built for after convo
+        PlayFunction(); // auto does it based on it
+
         ContinueConversation();
 		print($"{name} {hasStartedConversation}, {isDead}, continue convo");
 	}
@@ -294,6 +297,10 @@ public class DialogueInteraction : MonoBehaviour
 
     public void PlayFunction()
     {
+        if (dialogueDataCurrent.shouldPlayFunctionAfterEnding)
+        {
+            return;
+        }
         // play the function associted with the dialogue, will silently fail if it
         dialogueDataCurrent.functionToCall.Invoke();
     }

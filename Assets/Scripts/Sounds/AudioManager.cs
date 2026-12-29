@@ -74,6 +74,10 @@ public class AudioManager : MonoBehaviour
             // gm is now assigned and usable
         }
 
+        if(AchievementSaver.instance == null)
+        {
+            print("Svver is null");
+        }
 		AchievementSaver.instance.GetAchievement(0);
 	}
     public Sound FindSound(string name)

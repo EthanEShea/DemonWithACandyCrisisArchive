@@ -13,5 +13,5 @@ public struct DialogueData
     public Animator objectAnimator;         // Animator reference from the GameObject
     public string AnimationToPlayName;
     public bool shouldTransitionToThisAnimation; // should it play the jump animation
-    public bool shouldKillSelfAfterThis;
+    public bool shouldKillSelfAfterThis, shouldPlayFunctionAfterEnding;
 }

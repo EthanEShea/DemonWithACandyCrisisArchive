@@ -184,7 +184,7 @@ public class LevelTransitionManager : MonoBehaviour
 			// collected all candy
 			AchievementSaver.instance.GetAchievement(21);
 		}
-		if (SceneManager.GetActiveScene().buildIndex == 1)
+		if (SceneManager.GetActiveScene().buildIndex == 6)
         {
             // beat box level
 			AchievementSaver.instance.GetAchievement(1);

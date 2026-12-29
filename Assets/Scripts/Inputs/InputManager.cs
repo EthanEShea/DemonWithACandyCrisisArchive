@@ -67,10 +67,10 @@ then call the input in another script with _input.{veryTopVar} == true;
 				// this is a backup during the pause menu if the player wants to go back to keyboard, they can
 				Cursor.lockState = CursorLockMode.None;
 			}
-			else
-			{
-				Cursor.lockState = CursorLockMode.Locked;
-			}
+			//else
+			//{
+			//	Cursor.lockState = CursorLockMode.Locked;
+			//}
 		}
 		else if (UnityEngine.Input.GetKeyDown(KeyCode.Escape)){
 			TurnOnMouse();
@@ -208,7 +208,7 @@ then call the input in another script with _input.{veryTopVar} == true;
 
 	public void SetCursorState(bool isMouseLocked)
 	{//
-		//print($"set cursor state{isMouseLocked}");
+		print($"set cursor state{isMouseLocked}");
         //Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
 
         if (isMouseLocked)
